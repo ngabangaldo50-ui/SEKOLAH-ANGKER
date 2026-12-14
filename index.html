@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V14 - Unjua Pasti Keliatan!</title>
+<title>SEKOLAH ANGKER V15 - Gak Gasing Lagi!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
@@ -42,10 +42,10 @@ canvas{display:block}
 <div id="btnView">3RD<br>PERSON</div>
 <div id="menu">
 <div style="font-size:50px">🧑‍🎓🏫👹</div>
-<h1>SEKOLAH ANGKER V14</h1>
-<p style="margin:12px;color:#ddd;line-height:1.5"><b>UNJUA PASTI KELIATAN!</b><br>Kamera di belakang Unjua, Unjua di tengah bawah layar.<br>Analog ke depan = Unjua jalan menjauh dari kamera.</p>
-<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - V14!</button>
-<p style="font-size:11px;opacity:.6;margin-top:10px">V14: Kamera lookAt bener, Unjua di tengah layar</p>
+<h1>SEKOLAH ANGKER V15</h1>
+<p style="margin:12px;color:#ddd;line-height:1.5"><b>GAK MUTER GASING LAGI!</b><br>Kamera diem di belakang. Unjua jalan lurus.<br>Analog ke depan = maju lurus. Analog ke kiri = belok kiri.</p>
+<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - V15!</button>
+<p style="font-size:11px;opacity:.6;margin-top:10px">V15: Kamera diem, Unjua jalan lurus, gak muter gasing</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹</div></div>
 <div id="win"><h1 style="color:#2ecc71;font-size:38px">KAMU BERHASIL KABUR! 🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI</button></div>
@@ -56,7 +56,7 @@ let keys=[],ghosts=[],keysCollected=0,gameStarted=false,flashOn=true,startTime=D
 let joyX=0,joyY=0,running=false,keysDown={},flashLight,senterKecil,scareCooldown=0;
 let unjua,unjuaLegL,unjuaLegR,unjuaArmL,unjuaArmR,unjuaHead,thirdPerson=true,handGroup;
 function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500);}
-function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;init();showMsg("Itu Unjua di tengah layar! Dorong analog ke depan!");}
+function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;init();showMsg("V15 - Unjua jalan lurus, gak muter gasing lagi!");}
 function textTexture(lines,bg,fg,w=256,h=128){let c=document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,w,h);g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(3,3,w-6,h-6);g.fillStyle=fg;g.textAlign='center';lines.forEach((t,i)=>{g.font='bold '+(i==0?36:26)+'px Arial';g.fillText(t,w/2,50+i*35);});return new THREE.CanvasTexture(c);}
 function faceTexture(){let c=document.createElement('canvas');c.width=128;c.height=128;let g=c.getContext('2d');g.fillStyle='#E8B88A';g.fillRect(0,0,128,128);g.fillStyle='#1a1a1a';g.fillRect(0,0,128,28);g.fillRect(0,0,12,80);g.fillRect(116,0,12,80);g.fillStyle='#fff';g.fillRect(22,55,22,18);g.fillRect(84,55,22,18);g.fillStyle='#000';g.fillRect(28,58,10,12);g.fillRect(90,58,10,12);g.fillStyle='#000';g.fillRect(22,45,22,4);g.fillRect(84,45,22,4);g.fillStyle='#000';g.beginPath();g.arc(64,95,10,0,Math.PI*2);g.fill();return new THREE.CanvasTexture(c);}
 function makeGhostTexture(emoji,color,label){let c=document.createElement('canvas');c.width=128;c.height=160;let g=c.getContext('2d');g.fillStyle=color;g.fillRect(0,0,128,160);g.font='60px Arial';g.textAlign='center';g.fillText(emoji,64,85);g.fillStyle='#fff';g.font='bold 14px Arial';g.fillText(label,64,120);return new THREE.CanvasTexture(c);}
@@ -72,8 +72,7 @@ function init(){
   let lamp2=new THREE.PointLight(0xfff2cc,0.6,20);lamp2.position.set(0,3.5,-10);scene.add(lamp2);
   flashLight=new THREE.SpotLight(0xffffff,2.8,25,0.6,0.4,0.8);scene.add(flashLight);scene.add(flashLight.target);
   senterKecil=new THREE.PointLight(0xfff2cc,0.8,10);scene.add(senterKecil);
-
-  // ===== UNJUA V14 - GEDE, BERDIRI, DI TENGAH =====
+  // UNJUA - Berdiri tegak
   unjua=new THREE.Group();
   let skinMat=new THREE.MeshLambertMaterial({color:0xE8B88A});
   let shirtMat=new THREE.MeshLambertMaterial({color:0x2a6a2a});
@@ -112,11 +111,9 @@ function init(){
   let nameCanvas=document.createElement('canvas');nameCanvas.width=256;nameCanvas.height=64;let ng=nameCanvas.getContext('2d');ng.fillStyle='rgba(0,0,0,0.7)';ng.fillRect(0,0,256,64);ng.fillStyle='#fff';ng.font='bold 32px Arial';ng.textAlign='center';ng.fillText('UNJUA',128,42);
   let nameTag=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(nameCanvas)}));nameTag.position.set(0,2.10,0);nameTag.scale.set(0.9,0.22,1);unjua.add(nameTag);
   unjua.position.set(player.x,0,player.z);
-  // Unjua ngadep ke utara (-Z), ke arah lapangan. Jadi forward = -Z
   unjua.rotation.y=Math.PI;
   scene.add(unjua);
   handGroup=new THREE.Group();camera.add(handGroup);scene.add(camera);handGroup.visible=false;
-
   let floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshLambertMaterial({color:0x5a5a4a}));floor.rotation.x=-Math.PI/2;scene.add(floor);
   let lapangan=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.MeshLambertMaterial({color:0x7a7a6a}));lapangan.rotation.x=-Math.PI/2;lapangan.position.set(0,0.02,0);scene.add(lapangan);
   let ceil=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshLambertMaterial({color:0x222222}));ceil.rotation.x=Math.PI/2;ceil.position.y=4;scene.add(ceil);
@@ -180,11 +177,9 @@ function animate(){
   if(isRunning&&(mx||mz)&&player.stamina>0){player.stamina-=0.6;}else{player.stamina=Math.min(100,player.stamina+0.3);}
   document.getElementById('stamina').style.width=player.stamina+'%';
   let speed=isRunning?0.16:0.09;if(player.stamina<=0)speed=0.06;
-  // Gerak RELATIF KAMERA - biar analog ke depan = menjauh dari kamera, gak kebalik lagi
-  // Kamera ngadep ke -Z (utara) pas rotY=0, jadi forward = ( -sin(rotY), -cos(rotY) )
+  // V15 - GERAK RELATIF KAMERA, KAMERA DIEM, GAK NGIKUTIN UNJUA
   let fwdX=-Math.sin(player.rotY), fwdZ=-Math.cos(player.rotY);
   let rightX=Math.cos(player.rotY), rightZ=-Math.sin(player.rotY);
-  // mz: -1 = maju (ke arah kamera ngadep), mx: 1 = kanan
   let forwardAmount=-mz, rightAmount=mx;
   let wx=(fwdX*forwardAmount + rightX*rightAmount)*speed;
   let wz=(fwdZ*forwardAmount + rightZ*rightAmount)*speed;
@@ -192,12 +187,12 @@ function animate(){
   if(unjua){
     unjua.position.set(player.x,0,player.z);
     if(moving){
+      // Unjua aja yang muter badan ke arah jalan, KAMERA JANGAN IKUT MUTER!
       let moveAngle=Math.atan2(wx,wz);
       let diff=moveAngle-unjua.rotation.y;
       while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;
       unjua.rotation.y+=diff*0.2;
-      // Update rotY kamera ngikutin arah jalan, biar kamera di belakang Unjua terus
-      player.rotY=moveAngle+Math.PI;
+      // V15 FIX: JANGAN UBAH player.rotY DI SINI! ITU YANG BIKIN GASING!
     }
     if(moving){
       let swingSpeed=isRunning?18:10;let swingAmount=isRunning?0.8:0.5;let s=Math.sin(Date.now()*0.001*swingSpeed);
@@ -212,16 +207,13 @@ function animate(){
     }
   }
   player.x=Math.max(-26,Math.min(26,player.x+wx));player.z=Math.max(-27,Math.min(27,player.z+wz));
-  // ===== V14 - KAMERA DI BELAKANG UNJUA, PASTI KELIATAN =====
+  // V15 - KAMERA DIEM DI BELAKANG, CUMA MUTER KALAU LU GESER LAYAR / PENCET 👀
   if(thirdPerson){
-    // Kamera di belakang Unjua: lawan arah Unjua ngadep
-    // Unjua ngadep ke arah player.rotY, jadi kamera = player - forward*3.5 + atas 2.2
     let camFwdX=-Math.sin(player.rotY), camFwdZ=-Math.cos(player.rotY);
     let camX=player.x - camFwdX*3.5;
     let camZ=player.z - camFwdZ*3.5;
     let camY=2.4;
     camera.position.set(camX,camY,camZ);
-    // Liat ke arah Unjua + ke depan, biar Unjua di tengah bawah layar
     camera.lookAt(player.x + camFwdX*4, 1.0, player.z + camFwdZ*4);
   } else {
     camera.position.set(player.x,1.6,player.z);camera.rotation.set(0,player.rotY,0,'YXZ');
