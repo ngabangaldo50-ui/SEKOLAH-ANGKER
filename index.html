@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V15 - Gak Gasing Lagi!</title>
+<title>SEKOLAH ANGKER V16 - Tembok Beneran!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
@@ -41,22 +41,30 @@ canvas{display:block}
 <div id="btnLook">👀</div>
 <div id="btnView">3RD<br>PERSON</div>
 <div id="menu">
-<div style="font-size:50px">🧑‍🎓🏫👹</div>
-<h1>SEKOLAH ANGKER V15</h1>
-<p style="margin:12px;color:#ddd;line-height:1.5"><b>GAK MUTER GASING LAGI!</b><br>Kamera diem di belakang. Unjua jalan lurus.<br>Analog ke depan = maju lurus. Analog ke kiri = belok kiri.</p>
-<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - V15!</button>
-<p style="font-size:11px;opacity:.6;margin-top:10px">V15: Kamera diem, Unjua jalan lurus, gak muter gasing</p>
+<div style="font-size:50px">🧱🧑‍🎓🏫</div>
+<h1>SEKOLAH ANGKER V16</h1>
+<p style="margin:12px;color:#ddd;line-height:1.5"><b>TEMBOK BENERAN! GAK TEMBUS LAGI!</b><br>Unjua kejedot tembok, gak bisa tembus. Kamera juga gak masuk tembok lagi, otomatis maju ke depan kalau deket tembok.</p>
+<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - V16!</button>
+<p style="font-size:11px;opacity:.6;margin-top:10px">V16: Ada tabrakan tembok + kamera anti masuk tembok</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹</div></div>
 <div id="win"><h1 style="color:#2ecc71;font-size:38px">KAMU BERHASIL KABUR! 🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-let scene,camera,renderer,player={x:0,z:28,y:0,rotY:0,hp:100,stamina:100};
+let scene,camera,renderer,player={x:0,z:26,y:0,rotY:0,hp:100,stamina:100};
 let keys=[],ghosts=[],keysCollected=0,gameStarted=false,flashOn=true,startTime=Date.now();
 let joyX=0,joyY=0,running=false,keysDown={},flashLight,senterKecil,scareCooldown=0;
 let unjua,unjuaLegL,unjuaLegR,unjuaArmL,unjuaArmR,unjuaHead,thirdPerson=true,handGroup;
+let walls=[]; // V16 - Daftar tembok buat tabrakan
 function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500);}
-function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;init();showMsg("V15 - Unjua jalan lurus, gak muter gasing lagi!");}
+function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;init();showMsg("V16 - Coba nabrak tembok, Unjua kejedot, gak tembus!");}
+// V16 - Cek apakah posisi x,z nabrak tembok
+function isHitWall(x,z){
+  for(let w of walls){
+    if(x>w.minX && x<w.maxX && z>w.minZ && z<w.maxZ) return true;
+  }
+  return false;
+}
 function textTexture(lines,bg,fg,w=256,h=128){let c=document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,w,h);g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(3,3,w-6,h-6);g.fillStyle=fg;g.textAlign='center';lines.forEach((t,i)=>{g.font='bold '+(i==0?36:26)+'px Arial';g.fillText(t,w/2,50+i*35);});return new THREE.CanvasTexture(c);}
 function faceTexture(){let c=document.createElement('canvas');c.width=128;c.height=128;let g=c.getContext('2d');g.fillStyle='#E8B88A';g.fillRect(0,0,128,128);g.fillStyle='#1a1a1a';g.fillRect(0,0,128,28);g.fillRect(0,0,12,80);g.fillRect(116,0,12,80);g.fillStyle='#fff';g.fillRect(22,55,22,18);g.fillRect(84,55,22,18);g.fillStyle='#000';g.fillRect(28,58,10,12);g.fillRect(90,58,10,12);g.fillStyle='#000';g.fillRect(22,45,22,4);g.fillRect(84,45,22,4);g.fillStyle='#000';g.beginPath();g.arc(64,95,10,0,Math.PI*2);g.fill();return new THREE.CanvasTexture(c);}
 function makeGhostTexture(emoji,color,label){let c=document.createElement('canvas');c.width=128;c.height=160;let g=c.getContext('2d');g.fillStyle=color;g.fillRect(0,0,128,160);g.font='60px Arial';g.textAlign='center';g.fillText(emoji,64,85);g.fillStyle='#fff';g.font='bold 14px Arial';g.fillText(label,64,120);return new THREE.CanvasTexture(c);}
@@ -72,7 +80,6 @@ function init(){
   let lamp2=new THREE.PointLight(0xfff2cc,0.6,20);lamp2.position.set(0,3.5,-10);scene.add(lamp2);
   flashLight=new THREE.SpotLight(0xffffff,2.8,25,0.6,0.4,0.8);scene.add(flashLight);scene.add(flashLight.target);
   senterKecil=new THREE.PointLight(0xfff2cc,0.8,10);scene.add(senterKecil);
-  // UNJUA - Berdiri tegak
   unjua=new THREE.Group();
   let skinMat=new THREE.MeshLambertMaterial({color:0xE8B88A});
   let shirtMat=new THREE.MeshLambertMaterial({color:0x2a6a2a});
@@ -121,14 +128,24 @@ function init(){
   let wallMat=new THREE.MeshLambertMaterial({color:0x4a6a55});
   let wallMatDark=new THREE.MeshLambertMaterial({color:0x33473a});
   let wallMatBrown=new THREE.MeshLambertMaterial({color:0x5a4a35});
-  function wall(w,h,d,x,y,z,mat){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||wallMat);m.position.set(x,y,z);scene.add(m);return m;}
+  // V16 - wall() sekarang juga daftarin tembok ke walls[] buat tabrakan!
+  function wall(w,h,d,x,y,z,mat){
+    let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||wallMat);m.position.set(x,y,z);scene.add(m);
+    // Daftarin tembok: kasih tebal 0.6 biar Unjua gak nempel persis
+    walls.push({minX:x-w/2-0.3, maxX:x+w/2+0.3, minZ:z-d/2-0.3, maxZ:z+d/2+0.3});
+    return m;
+  }
   wall(56,4,0.5,0,2,-28,wallMat);wall(56,4,0.5,0,2,28,wallMat);
   wall(0.5,4,56,-27,2,0,wallMatDark);wall(0.5,4,56,27,2,0,wallMatDark);
   wall(20,4,0.5,-15,2,10,wallMatBrown);wall(20,4,0.5,15,2,10,wallMatBrown);
   wall(20,4,0.5,-15,2,-10,wallMatBrown);wall(20,4,0.5,15,2,-10,wallMatBrown);
   wall(0.5,4,8,-18,2,20,wallMatBrown);wall(0.5,4,8,18,2,20,wallMatBrown);
   wall(0.5,4,8,-18,2,-20,wallMatBrown);wall(0.5,4,8,18,2,-20,wallMatBrown);
-  function locker(x,z,rotY){let g=new THREE.Group();for(let i=0;i<3;i++){let l=new THREE.Mesh(new THREE.BoxGeometry(0.8,2.2,0.5),new THREE.MeshLambertMaterial({color:0x5a6a5a}));l.position.set(i*0.85,1.1,0);g.add(l);}g.position.set(x,0,z);g.rotation.y=rotY;scene.add(g);}
+  // Loker juga jadi tembok, biar gak tembus loker juga!
+  function locker(x,z,rotY){
+    let g=new THREE.Group();for(let i=0;i<3;i++){let l=new THREE.Mesh(new THREE.BoxGeometry(0.8,2.2,0.5),new THREE.MeshLambertMaterial({color:0x5a6a5a}));l.position.set(i*0.85,1.1,0);g.add(l);}g.position.set(x,0,z);g.rotation.y=rotY;scene.add(g);
+    walls.push({minX:x-1.5, maxX:x+1.5, minZ:z-0.6, maxZ:z+0.6});
+  }
   locker(-26.5,15,0);locker(26.5,-10,Math.PI);locker(-26.5,-15,0);locker(26.5,15,Math.PI);
   function sign(tex,x,y,z,rotY,w=2,h=1){let m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(x,y,z);m.rotation.y=rotY;scene.add(m);}
   sign(textTexture(['KELAS 3-B'],'#e8d44a','#000'),-26.7,2.8,20,Math.PI/2);
@@ -177,7 +194,6 @@ function animate(){
   if(isRunning&&(mx||mz)&&player.stamina>0){player.stamina-=0.6;}else{player.stamina=Math.min(100,player.stamina+0.3);}
   document.getElementById('stamina').style.width=player.stamina+'%';
   let speed=isRunning?0.16:0.09;if(player.stamina<=0)speed=0.06;
-  // V15 - GERAK RELATIF KAMERA, KAMERA DIEM, GAK NGIKUTIN UNJUA
   let fwdX=-Math.sin(player.rotY), fwdZ=-Math.cos(player.rotY);
   let rightX=Math.cos(player.rotY), rightZ=-Math.sin(player.rotY);
   let forwardAmount=-mz, rightAmount=mx;
@@ -187,12 +203,10 @@ function animate(){
   if(unjua){
     unjua.position.set(player.x,0,player.z);
     if(moving){
-      // Unjua aja yang muter badan ke arah jalan, KAMERA JANGAN IKUT MUTER!
       let moveAngle=Math.atan2(wx,wz);
       let diff=moveAngle-unjua.rotation.y;
       while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;
       unjua.rotation.y+=diff*0.2;
-      // V15 FIX: JANGAN UBAH player.rotY DI SINI! ITU YANG BIKIN GASING!
     }
     if(moving){
       let swingSpeed=isRunning?18:10;let swingAmount=isRunning?0.8:0.5;let s=Math.sin(Date.now()*0.001*swingSpeed);
@@ -206,12 +220,22 @@ function animate(){
       unjuaHead.rotation.y=Math.sin(Date.now()*0.001)*0.1;
     }
   }
-  player.x=Math.max(-26,Math.min(26,player.x+wx));player.z=Math.max(-27,Math.min(27,player.z+wz));
-  // V15 - KAMERA DIEM DI BELAKANG, CUMA MUTER KALAU LU GESER LAYAR / PENCET 👀
+  // V16 - TABRAKAN TEMBOK! Cek X dulu, baru Z, biar bisa geser di pinggir tembok
+  let nextX=player.x+wx, nextZ=player.z+wz;
+  nextX=Math.max(-26,Math.min(26,nextX));nextZ=Math.max(-27,Math.min(27,nextZ));
+  if(!isHitWall(nextX,player.z)) player.x=nextX; else { /* kejedot tembok kiri-kanan, gak bisa maju */ }
+  if(!isHitWall(player.x,nextZ)) player.z=nextZ; else { /* kejedot tembok depan-belakang */ }
+  // V16 - KAMERA ANTI MASUK TEMBOK! Kalau kamera di dalam tembok, deketin kamera ke Unjua
   if(thirdPerson){
     let camFwdX=-Math.sin(player.rotY), camFwdZ=-Math.cos(player.rotY);
-    let camX=player.x - camFwdX*3.5;
-    let camZ=player.z - camFwdZ*3.5;
+    let camDist=3.5;
+    // Coba dari jauh ke deket, cari jarak yang gak nabrak tembok
+    for(let d=3.5; d>=0.8; d-=0.5){
+      let tryX=player.x - camFwdX*d, tryZ=player.z - camFwdZ*d;
+      if(!isHitWall(tryX,tryZ)){camDist=d;break;}
+    }
+    let camX=player.x - camFwdX*camDist;
+    let camZ=player.z - camFwdZ*camDist;
     let camY=2.4;
     camera.position.set(camX,camY,camZ);
     camera.lookAt(player.x + camFwdX*4, 1.0, player.z + camFwdZ*4);
@@ -224,7 +248,12 @@ function animate(){
   keys.forEach(k=>{if(k.visible){k.rotation.y+=0.05;k.position.y=1+Math.sin(Date.now()*0.005)*0.2;let d=Math.hypot(k.position.x-player.x,k.position.z-player.z);if(d<1){k.visible=false;keysCollected++;document.getElementById('keys').innerText=keysCollected;showMsg("Dapat kunci! "+keysCollected+"/3 🔑");if(keysCollected==3)showMsg("Semua kunci dapet! LARI KE GERBANG!");}}});
   if(keysCollected==3&&player.z>26){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp;gameStarted=false;}
   let time=Date.now()*0.001;
-  ghosts.forEach((g,i)=>{let dx=player.x-g.position.x,dz=player.z-g.position.z;let dist=Math.hypot(dx,dz);let homeX=g.userData.homeX,homeZ=g.userData.homeZ;let distHome=Math.hypot(player.x-homeX,player.z-homeZ);let active=false;if(distHome<3.5)active=true;if(distHome>6&&g.userData.chasing){g.userData.chasing=false;showMsg("Hantunya balik ngumpet...");}if(active)g.userData.chasing=true;if(g.userData.sleepUntil&&Date.now()<g.userData.sleepUntil)active=false;if(!g.userData.chasing){let dxH=homeX-g.position.x,dzH=homeZ-g.position.z;let dH=Math.hypot(dxH,dzH);if(dH>0.2){g.position.x+=dxH/dH*0.02;g.position.z+=dzH/dH*0.02;}g.position.y=g.userData.baseY+Math.sin(time*2+g.userData.phase)*0.1;return;}if(!active)return;let chaseSpeed=g.userData.speed*0.038;g.position.x+=dx/dist*chaseSpeed;g.position.z+=dz/dist*chaseSpeed;if(i==0){g.position.y=1.7+Math.sin(time*6+g.userData.phase)*0.25;}else if(i==1){g.position.y=1.4+Math.abs(Math.sin(time*7))*0.6;}else{g.position.y=1.9+Math.abs(Math.sin(time*9))*0.15;}if(dist<0.9){doJumpscare(g.userData.scare);g.position.x-=dx/dist*5;g.position.z-=dz/dist*5;g.userData.sleepUntil=Date.now()+5000;g.userData.chasing=false;showMsg("KABUR! Hantunya tidur 5 detik!");}});
+  ghosts.forEach((g,i)=>{
+    let dx=player.x-g.position.x,dz=player.z-g.position.z;let dist=Math.hypot(dx,dz);let homeX=g.userData.homeX,homeZ=g.userData.homeZ;let distHome=Math.hypot(player.x-homeX,player.z-homeZ);let active=false;if(distHome<3.5)active=true;if(distHome>6&&g.userData.chasing){g.userData.chasing=false;showMsg("Hantunya balik ngumpet...");}if(active)g.userData.chasing=true;if(g.userData.sleepUntil&&Date.now()<g.userData.sleepUntil)active=false;
+    // Hantu juga gak bisa tembus tembok! Kalau mau ngejar tapi kehalang tembok, dia balik ngumpet
+    if(!g.userData.chasing){let dxH=homeX-g.position.x,dzH=homeZ-g.position.z;let dH=Math.hypot(dxH,dzH);if(dH>0.2){let nx=g.position.x+dxH/dH*0.02, nz=g.position.z+dzH/dH*0.02;if(!isHitWall(nx,nz)){g.position.x=nx;g.position.z=nz;}}g.position.y=g.userData.baseY+Math.sin(time*2+g.userData.phase)*0.1;return;}
+    if(!active)return;let chaseSpeed=g.userData.speed*0.038;let nx=g.position.x+dx/dist*chaseSpeed, nz=g.position.z+dz/dist*chaseSpeed;if(!isHitWall(nx,nz)){g.position.x=nx;g.position.z=nz;}
+    if(i==0){g.position.y=1.7+Math.sin(time*6+g.userData.phase)*0.25;}else if(i==1){g.position.y=1.4+Math.abs(Math.sin(time*7))*0.6;}else{g.position.y=1.9+Math.abs(Math.sin(time*9))*0.15;}if(dist<0.9){doJumpscare(g.userData.scare);g.position.x-=dx/dist*5;g.position.z-=dz/dist*5;g.userData.sleepUntil=Date.now()+5000;g.userData.chasing=false;showMsg("KABUR! Hantunya tidur 5 detik!");}});
   let el=Math.floor((Date.now()-startTime)/1000);document.getElementById('timer').innerText=String(Math.floor(el/60)).padStart(2,'0')+":"+String(el%60).padStart(2,'0');
   let area=player.x<-10?"📍 SAYAP KIRI":player.x>10?"📍 SAYAP KANAN":player.z>10?"📍 LORONG DEPAN":player.z>-10?"📍 LAPANGAN":"📍 LORONG BELAKANG";document.getElementById('minimap').innerHTML=area;
   renderer.render(scene,camera);
