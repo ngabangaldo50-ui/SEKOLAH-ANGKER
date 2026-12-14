@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V3 - Lorong 3-B</title>
+<title>SEKOLAH ANGKER V4 - Hantu Ngumpet</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
@@ -20,7 +20,7 @@ canvas{display:block}
 #btnFlash{position:fixed;bottom:130px;right:22px;width:60px;height:60px;background:#f1c40f;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;border:3px solid #fff;z-index:20}
 #btnLook{position:fixed;bottom:40px;right:110px;width:60px;height:60px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #fff;z-index:20}
 #menu{position:fixed;inset:0;background:linear-gradient(#0a2a0a,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;text-align:center;padding:20px}
-#menu h1{font-size:38px;color:#ff0000;text-shadow:0 0 20px #ff0000}
+#menu h1{font-size:36px;color:#ff0000;text-shadow:0 0 20px #ff0000}
 #playBtn{margin-top:18px;background:#ff0000;color:#fff;border:none;padding:16px 40px;font-size:20px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000}
 #jumpscare{position:fixed;inset:0;display:none;z-index:200;background:#000;align-items:center;justify-content:center}
 #jumpscare div{font-size:90px;text-align:center}
@@ -39,11 +39,11 @@ canvas{display:block}
 <div id="btnLook">👀</div>
 <div id="menu">
 <div style="font-size:50px">🏫👹</div>
-<h1>SEKOLAH ANGKER V3</h1>
-<p style="margin:12px;color:#ddd;line-height:1.5"><b>LORONG KELAS 3-B</b><br>Unjua terjebak. Loker, papan KELAS 3-B, tulisan JANGAN MASUK.<br>Cari 3 kunci kuning, lari ke pintu KELUAR!</p>
+<h1>SEKOLAH ANGKER V4</h1>
+<p style="margin:12px;color:#ddd;line-height:1.5"><b>HANTU NGUMPET DI KELAS!</b><br>Lorong aman. Tapi jangan masuk kelas sembarangan...<br>Kuntilanak di Kelas Kiri, Pocong di Kelas Kanan, Genderuwo di Belakang.</p>
 <p style="font-size:13px;color:#ff9999">HP: Joystick kiri, LARI, 🔦 senter, 👀 noleh<br>Laptop: WASD + Shift + F</p>
 <button id="playBtn" onclick="startGame()">▶️ MULAI MAIN</button>
-<p style="font-size:11px;opacity:.6;margin-top:10px">V3: Lorong kayak foto Genderuwo - ijo lumut, ada loker, gak gelap total</p>
+<p style="font-size:11px;opacity:.6;margin-top:10px">V4: Hantu ngumpet, kecepatan pelan, gak nyepam</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹<br><span style="font-size:30px;color:red">KETANGKEP!</span></div></div>
 <div id="win"><h1 style="color:#2ecc71;font-size:38px">KAMU BERHASIL KABUR! 🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI</button></div>
@@ -53,9 +53,9 @@ canvas{display:block}
 let scene,camera,renderer,player={x:0,z:8,y:1.6,rotY:0,rotX:0,hp:100,stamina:100};
 let keys=[],ghosts=[],keysCollected=0,gameStarted=false,flashOn=true,startTime=Date.now();
 let joyX=0,joyY=0,running=false,keysDown={},flashLight,senterKecil;
-let scareCooldown=0, flickerLights=[];
+let scareCooldown=0,flickerLights=[];
 function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',3000);}
-function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;init();showMsg("Kamu di Lorong 3-B... Cari kunci! Jangan deketin Genderuwo!");}
+function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;init();showMsg("Lorong aman... Hantu ngumpet di kelas. Berani masuk?");}
 
 function textTexture(lines,bg,fg,w=512,h=256){
   let c=document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d');
@@ -67,30 +67,25 @@ function textTexture(lines,bg,fg,w=512,h=256){
 function makeGhostTexture(emoji,color,label){
   let c=document.createElement('canvas');c.width=256;c.height=320;let g=c.getContext('2d');
   g.fillStyle=color;g.fillRect(0,0,256,320);g.font='120px Arial';g.textAlign='center';g.fillText(emoji,128,170);
-  g.fillStyle='#fff';g.font='bold 28px Arial';g.fillText(label,128,240);g.fillStyle='#ff0000';g.font='bold 18px Arial';g.fillText('JANGAN DEKETIN!',128,275);
+  g.fillStyle='#fff';g.font='bold 28px Arial';g.fillText(label,128,240);g.fillStyle='#ff0000';g.font='bold 18px Arial';g.fillText('NGUMPET...',128,275);
   return new THREE.CanvasTexture(c);
 }
 
 function init(){
   scene=new THREE.Scene();
-  // WARNA KABUT - REMANG, BUKAN ITEM TOTAL
   scene.background=new THREE.Color(0x0a1510);
   scene.fog=new THREE.Fog(0x0a1510,3,26);
   camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,100);
   renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);
   document.getElementById('game').appendChild(renderer.domElement);
 
-  // CAHAYA V3 - TERANG REMANG KAYAK DI FOTO, BUKAN GELAP JE
   let ambient=new THREE.AmbientLight(0x99aabb,1.1);scene.add(ambient);
   let greenLight=new THREE.PointLight(0x3a5a3a,0.9,20);greenLight.position.set(0,3,0);scene.add(greenLight);
   let lampAtas=new THREE.PointLight(0xfff2cc,0.9,22);lampAtas.position.set(0,3.5,-3);scene.add(lampAtas);flickerLights.push(lampAtas);
   let lamp2=new THREE.PointLight(0xfff2cc,0.7,18);lamp2.position.set(0,3.5,4);scene.add(lamp2);flickerLights.push(lamp2);
-
-  // SENTER
   flashLight=new THREE.SpotLight(0xffffff,3.2,28,0.65,0.35,0.8);scene.add(flashLight);scene.add(flashLight.target);
   senterKecil=new THREE.PointLight(0xfff2cc,1.4,14);scene.add(senterKecil);
 
-  // LANTAI - UBIN KOTOR KAYAK DI FOTO
   let floorMat=new THREE.MeshLambertMaterial({color:0x6a6a5a});
   let floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),floorMat);floor.rotation.x=-Math.PI/2;scene.add(floor);
   for(let i=-20;i<=20;i+=1.5){
@@ -99,30 +94,24 @@ function init(){
     let line2=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.01,40),new THREE.MeshBasicMaterial({color:0x222222}));
     line2.position.set(i,0.01,0);scene.add(line2);
   }
-  // Sampah kertas di lantai
   for(let i=0;i<25;i++){
     let p=new THREE.Mesh(new THREE.PlaneGeometry(0.3,0.2),new THREE.MeshBasicMaterial({color:0xccccaa,side:THREE.DoubleSide}));
     p.rotation.x=-Math.PI/2;p.rotation.z=Math.random()*3;p.position.set((Math.random()-0.5)*18,0.02,(Math.random()-0.5)*14);scene.add(p);
   }
-  // PLAFON - BOLONG, RUSAK
   let ceil=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshLambertMaterial({color:0x2a2a2a}));
   ceil.rotation.x=Math.PI/2;ceil.position.y=4;scene.add(ceil);
   for(let x=-8;x<=8;x+=3){
     let beam=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.2,16),new THREE.MeshBasicMaterial({color:0x111111}));
     beam.position.set(x,3.9,0);scene.add(beam);
   }
-
-  // TEMBOK - IJO LUMUT, NGELUPAS KAYAK DI FOTO
   let wallMat=new THREE.MeshLambertMaterial({color:0x4a6a55});
   let wallMatDark=new THREE.MeshLambertMaterial({color:0x33473a});
   let wallMatBrown=new THREE.MeshLambertMaterial({color:0x5a4a35});
   function wall(w,h,d,x,y,z,mat){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||wallMat);m.position.set(x,y,z);scene.add(m);return m;}
   wall(40,4,0.5,0,2,-8,wallMat); wall(40,4,0.5,0,2,8,wallMat);
   wall(0.5,4,16,-10,2,0,wallMatDark); wall(0.5,4,16,10,2,0,wallMatDark);
-  // Partisi kelas
   for(let i=-1;i<=1;i++){ wall(0.5,4,6,-3.5,2,i*5,wallMatBrown); wall(0.5,4,6,3.5,2,i*5,wallMatBrown); }
 
-  // LOKER BESI KIRI-KANAN - KAYAK DI FOTO
   function locker(x,z,rotY){
     let g=new THREE.Group();
     for(let i=0;i<3;i++){
@@ -135,7 +124,6 @@ function init(){
   }
   locker(-9.5,-4,0); locker(-9.5,2,0); locker(9.5,-2,Math.PI); locker(9.5,4,Math.PI);
 
-  // PAPAN TANDA - RUANG KELAS 3-B, JANGAN MASUK, KELUAR
   function sign(tex,x,y,z,rotY,w=2.2,h=1.1){
     let m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
     m.position.set(x,y,z);m.rotation.y=rotY;scene.add(m);
@@ -145,16 +133,12 @@ function init(){
   sign(textTexture(['KELUAR ->'],'#0a3a0a','#ffffff'),0,3.2,-7.7,0,2.5,0.7);
   sign(textTexture(['KELAS 3-B'],'#e8d44a','#000'),9.7,2.8,2,-Math.PI/2);
   sign(textTexture(['AWAS!','HANTU'],'#111111','#ff0000'),9.7,2.0,0,-Math.PI/2,1.8,0.9);
-  // Papan tulis
   for(let x of [-7,7]){ let papan=new THREE.Mesh(new THREE.BoxGeometry(3,1.2,0.1),new THREE.MeshLambertMaterial({color:0x1a4a1a})); papan.position.set(x,2,-7.7); scene.add(papan); }
-
-  // Lampu neon kedip di plafon
   for(let x of [-6,0,6]){
     let neon=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.08,0.25),new THREE.MeshBasicMaterial({color:0xffffcc}));
     neon.position.set(x,3.85,0);scene.add(neon);
   }
 
-  // KUNCI
   let keyPos=[{x:-8,z:-6},{x:8,z:6},{x:0,z:-6}];
   keyPos.forEach(p=>{
     let k=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.7,0.2),new THREE.MeshBasicMaterial({color:0xffd700}));
@@ -162,12 +146,12 @@ function init(){
   });
   let gate=new THREE.Mesh(new THREE.BoxGeometry(3,3.5,0.3),new THREE.MeshBasicMaterial({color:0x00aa00}));gate.position.set(0,1.75,7.8);scene.add(gate);
 
-  // HANTU
-  function makeGhost(imgPng,imgWebp,emoji,color,label,x,z,speed,scale,scareEmoji){
+  // HANTU V4 - NGUMPET DI RUANGAN, KECEPATAN PELAN
+  function makeGhost(imgPng,imgWebp,emoji,color,label,x,z,speed,scale,scareEmoji,homeX,homeZ){
     let fallbackTex=makeGhostTexture(emoji,color,label);
     let mat=new THREE.SpriteMaterial({map:fallbackTex,transparent:false});
     let spr=new THREE.Sprite(mat);spr.position.set(x,1.6,z);spr.scale.set(scale,scale*1.4,1);
-    spr.userData={speed:speed,scare:scareEmoji,baseY:1.6,phase:Math.random()*10};
+    spr.userData={speed:speed,scare:scareEmoji,baseY:1.6,phase:Math.random()*10,homeX:homeX,homeZ:homeZ,chasing:false,sleepUntil:0};
     scene.add(spr);ghosts.push(spr);
     let loader=new THREE.TextureLoader();
     loader.load(imgPng,(t)=>{spr.material.map=t;spr.material.needsUpdate=true;},undefined,()=>{
@@ -175,9 +159,9 @@ function init(){
     });
     return spr;
   }
-  makeGhost('kuntilanak.png','kuntilanak.webp','👻','#ffffff','KUNTILANAK',-8,-2,3.2,1.8,'👻');
-  makeGhost('pocong.png','pocong.webp','🧟','#eeeeee','POCONG',8,2,3.8,1.6,'🧟');
-  makeGhost('genderuwo.png','genderuwo.webp','👹','#222222','GENDERUWO',0,-6,4.5,2.8,'👹');
+  makeGhost('kuntilanak.png','kuntilanak.webp','👻','#ffffff','KUNTILANAK',-7,-5, 2.0,1.8,'👻', -7,-5);
+  makeGhost('pocong.png','pocong.webp','🧟','#eeeeee','POCONG',7,5, 2.3,1.6,'🧟', 7,5);
+  makeGhost('genderuwo.png','genderuwo.webp','👹','#222222','GENDERUWO',0,-6.5, 2.8,2.8,'👹', 0,-6.5);
 
   addEventListener('keydown',e=>{keysDown[e.key.toLowerCase()]=true;if(e.key.toLowerCase()=='f')toggleFlash();});
   addEventListener('keyup',e=>{keysDown[e.key.toLowerCase()]=false;});
@@ -196,7 +180,7 @@ function init(){
 }
 function toggleFlash(){flashOn=!flashOn;flashLight.intensity=flashOn?3.2:0;senterKecil.intensity=flashOn?1.4:0.4;document.getElementById('btnFlash').style.opacity=flashOn?1:0.4;showMsg(flashOn?"Senter NYALA 🔦":"Senter MATI!");}
 function doJumpscare(emoji){
-  if(Date.now()-scareCooldown<3000)return;scareCooldown=Date.now();
+  if(Date.now()-scareCooldown<8000)return;scareCooldown=Date.now();
   let js=document.getElementById('jumpscare');document.getElementById('jsEmoji').innerHTML=emoji+'<br><span style="font-size:30px;color:red">KETANGKEP! -20 HP</span>';js.style.display='flex';
   try{let ac=new (window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator();o.frequency.value=800;o.type='sawtooth';let g=ac.createGain();g.gain.value=0.2;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.5);}catch(e){}
   setTimeout(()=>js.style.display='none',700);
@@ -205,7 +189,6 @@ function doJumpscare(emoji){
 }
 function animate(){
   requestAnimationFrame(animate);if(!gameStarted)return;
-  // Lampu kedip-kedip kayak di foto
   let tF=Date.now()*0.001;
   flickerLights.forEach((l,i)=>{l.intensity=(Math.sin(tF*13+i)>0.9)?0.1:0.8;});
   let mx=0,mz=0;if(keysDown['w'])mz=-1;if(keysDown['s'])mz=1;if(keysDown['a'])mx=-1;if(keysDown['d'])mx=1;mx+=joyX;mz+=joyY;
@@ -226,16 +209,35 @@ function animate(){
   let time=Date.now()*0.001;
   ghosts.forEach((g,i)=>{
     let dx=player.x-g.position.x,dz=player.z-g.position.z;let dist=Math.hypot(dx,dz);
-    let active=dist<12||time>8;
-    if(active){
-      let chaseSpeed=g.userData.speed*(dist<3?1.6:1)*0.045;if(i==2)chaseSpeed*=1.1;
-      g.position.x+=dx/dist*chaseSpeed;g.position.z+=dz/dist*chaseSpeed;
-      if(i==0){g.position.y=1.7+Math.sin(time*6+g.userData.phase)*0.25;}
-      else if(i==1){let jump=Math.abs(Math.sin(time*7))*0.6;g.position.y=1.4+jump;g.rotation.z=Math.sin(time*7)*0.08;}
-      else{g.position.y=1.9+Math.abs(Math.sin(time*9))*0.15;if(dist<4)camera.position.y+=Math.sin(time*20)*0.02;}
-      if(dist<0.9){doJumpscare(g.userData.scare);g.position.x-=dx/dist*2;g.position.z-=dz/dist*2;}
-      if(isRunning){g.position.x+=dx/dist*0.02;g.position.z+=dz/dist*0.02;}
-    }else{g.position.y=g.userData.baseY+Math.sin(time*2+g.userData.phase)*0.15;}
+    let homeX=g.userData.homeX,homeZ=g.userData.homeZ;
+    let distHome=Math.hypot(player.x-homeX,player.z-homeZ);
+    // V4 - Cuma ngejar kalau lu masuk ke ruangan dia
+    let active=false;
+    if(distHome<3.5) active=true;
+    if(distHome>6 && g.userData.chasing){ g.userData.chasing=false; showMsg("Hantunya balik ngumpet lagi..."); }
+    if(active) g.userData.chasing=true;
+    if(g.userData.sleepUntil && Date.now()<g.userData.sleepUntil) active=false;
+    // Kalau gak ngejar, balik pelan ke sarang, goyang ngumpet
+    if(!g.userData.chasing){
+      let dxH=homeX-g.position.x,dzH=homeZ-g.position.z;let dH=Math.hypot(dxH,dzH);
+      if(dH>0.2){ g.position.x+=dxH/dH*0.02; g.position.z+=dzH/dH*0.02; }
+      g.position.y=g.userData.baseY+Math.sin(time*2+g.userData.phase)*0.1;
+      return;
+    }
+    if(!active) return;
+    // Ngejar - kecepatan udah dikurangin, gak makin kenceng pas deket
+    let chaseSpeed=g.userData.speed*0.038;
+    g.position.x+=dx/dist*chaseSpeed;g.position.z+=dz/dist*chaseSpeed;
+    if(i==0){g.position.y=1.7+Math.sin(time*6+g.userData.phase)*0.25;}
+    else if(i==1){let jump=Math.abs(Math.sin(time*7))*0.6;g.position.y=1.4+jump;g.rotation.z=Math.sin(time*7)*0.08;}
+    else{g.position.y=1.9+Math.abs(Math.sin(time*9))*0.15;if(dist<4)camera.position.y+=Math.sin(time*20)*0.02;}
+    if(dist<0.9){
+      doJumpscare(g.userData.scare);
+      g.position.x-=dx/dist*5;g.position.z-=dz/dist*5;
+      g.userData.sleepUntil=Date.now()+5000;
+      g.userData.chasing=false;
+      showMsg("KABUR! Hantunya tidur 5 detik!");
+    }
   });
   let el=Math.floor((Date.now()-startTime)/1000);document.getElementById('timer').innerText=String(Math.floor(el/60)).padStart(2,'0')+":"+String(el%60).padStart(2,'0');
   renderer.render(scene,camera);
