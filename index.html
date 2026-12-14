@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V22 - 2D Dijamin Jalan!</title>
+<title>SEKOLAH ANGKER V23 - 3D Bagus Lagi!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#000;overflow:hidden;font-family:Arial;color:#fff}
-canvas{display:block;background:#1a2a1a}
-#hud{position:fixed;top:0;left:0;right:0;padding:10px;display:flex;justify-content:space-between;z-index:10;pointer-events:none}
+body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
+canvas{display:block}
+#hud{position:fixed;top:0;left:0;right:0;padding:10px;display:flex;justify-content:space-between;pointer-events:none;z-index:10}
 #hud div{background:rgba(0,0,0,.7);padding:8px 12px;border-radius:10px;font-weight:bold;font-size:13px;border:1px solid #444}
 #staminaWrap{position:fixed;bottom:115px;left:50%;transform:translateX(-50%);width:200px;z-index:10;pointer-events:none}
 #staminaBg{height:10px;background:#222;border-radius:10px;overflow:hidden;border:1px solid #555}
@@ -17,280 +17,311 @@ canvas{display:block;background:#1a2a1a}
 #knob{position:absolute;left:35px;top:35px;width:40px;height:40px;background:rgba(255,255,255,.8);border-radius:50%}
 #btnRun{position:fixed;bottom:40px;right:20px;width:75px;height:75px;background:#e74c3c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;border:3px solid #fff;z-index:20}
 #btnFlash{position:fixed;bottom:130px;right:22px;width:60px;height:60px;background:#f1c40f;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;border:3px solid #fff;z-index:20}
-#btnSound{position:fixed;bottom:210px;right:22px;width:60px;height:60px;background:#9b59b6;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;border:3px solid #fff;z-index:20}
+#btnLook{position:fixed;bottom:40px;right:110px;width:60px;height:60px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #fff;z-index:20}
+#btnView{position:fixed;bottom:210px;right:22px;width:60px;height:60px;background:#3498db;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;border:3px solid #fff;z-index:20}
+#btnSound{position:fixed;bottom:290px;right:22px;width:60px;height:60px;background:#9b59b6;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;border:3px solid #fff;z-index:20}
 #menu{position:fixed;inset:0;background:linear-gradient(#0a2a0a,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;text-align:center;padding:20px}
-#menu h1{font-size:28px;color:#ff0000;text-shadow:0 0 20px #ff0000}
-#playBtn{margin-top:16px;background:#ff0000;color:#fff;border:none;padding:22px 55px;font-size:24px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000}
+#menu h1{font-size:26px;color:#ff0000;text-shadow:0 0 20px #ff0000}
+#playBtn{margin-top:14px;background:#ff0000;color:#fff;border:none;padding:20px 50px;font-size:22px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000}
 #jumpscare{position:fixed;inset:0;display:none;z-index:200;background:#000;align-items:center;justify-content:center}
 #jumpscare div{font-size:90px;text-align:center}
 #msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(255,0,0,.9);padding:10px 16px;border-radius:10px;font-weight:bold;z-index:30;display:none;text-align:center;max-width:90%}
-#win,#levelUp{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:250;text-align:center;padding:20px}
+#win{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:300;text-align:center;padding:20px}
+#levelUp{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:250;text-align:center;padding:20px}
 #minimap{position:fixed;top:55px;right:10px;background:rgba(0,0,0,.7);padding:6px 10px;border-radius:8px;font-size:11px;z-index:10;border:1px solid #444}
 </style>
 </head>
 <body>
-<canvas id="gameCanvas"></canvas>
+<div id="game"></div>
 <div id="hud"><div>👤 UNJUA | ❤️ <span id="hp">100</span></div><div>⭐ LV <span id="level">1</span> | 🔑 <span id="keys">0</span>/<span id="keysTotal">3</span></div><div>⏰ <span id="timer">00:00</span></div></div>
-<div id="minimap">📍 LEVEL 1</div>
+<div id="minimap">📍 GERBANG DEPAN - LEVEL 1</div>
 <div id="staminaWrap"><div id="staminaBg"><div id="stamina"></div></div></div>
 <div id="msg"></div>
 <div id="joy"><div id="knob"></div></div>
 <div id="btnRun">LARI 🏃</div>
 <div id="btnFlash">🔦</div>
+<div id="btnLook">👀</div>
+<div id="btnView">3RD<br>PERSON</div>
 <div id="btnSound">🔊</div>
 <div id="menu">
 <div style="font-size:40px">🏫👹👻🧟🧛‍♀️👶</div>
-<h1>SEKOLAH ANGKER V22</h1>
-<p style="margin:10px;color:#ddd;line-height:1.6;font-size:13px"><b>2D - DIJAMIN JALAN! GAK PAKE THREE.JS!</b><br>
-<b>Level 1:</b> Kuntilanak 👻<br>
-<b>Level 2:</b> + Pocong 🧟<br>
-<b>Level 3:</b> + Genderuwo 👹<br>
-<b>Level 4:</b> + Sundel Bolong 🧛‍♀️<br>
-<b>Level 5:</b> + Tuyul 👶<br>
-Kumpulin kunci, jangan ketangkep hantu!<br>Suara Kuntilanak ketawa <i>kikikik</i>!</p>
-<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN!</button>
-<p style="font-size:11px;opacity:.6;margin-top:10px">V22: 2D, tanpa Three.js, tombol pasti kepencet</p>
+<h1>SEKOLAH ANGKER V23</h1>
+<p style="margin:10px;color:#ddd;line-height:1.5;font-size:13px"><b>3D BAGUS LAGI! TOMBOL UDAH BENER!</b><br>
+<b>Level 1:</b> Kuntilanak doang<br>
+<b>Level 2:</b> + Pocong<br>
+<b>Level 3:</b> + Genderuwo<br>
+<b>Level 4:</b> + <b>Sundel Bolong</b><br>
+<b>Level 5:</b> + <b>Tuyul</b> + Semua ngebut!</p>
+<p style="font-size:12px;color:#ff9999">Nyalain volume! Kuntilanak ketawa kikikik!</p>
+<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - LEVEL 1!</button>
+<p style="font-size:11px;opacity:.6;margin-top:8px">V23: 3D kayak V15 + Tombol simple kayak V22</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹</div></div>
-<div id="levelUp"><h1 style="color:#f1c40f;font-size:36px">⭐ LEVEL <span id="levelUpNum">2</span>! ⭐</h1><p id="levelUpText" style="margin:12px;line-height:1.5"></p><button onclick="nextLevel()" style="padding:18px 36px;background:#f1c40f;border:none;border-radius:10px;font-weight:900;margin-top:10px;font-size:18px">▶️ LANJUT!</button></div>
-<div id="win"><h1 style="color:#2ecc71;font-size:34px">KAMU TAMAT 5 LEVEL! 🏆🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI</button></div>
+<div id="levelUp"><h1 style="color:#f1c40f;font-size:36px">⭐ LEVEL <span id="levelUpNum">2</span>! ⭐</h1><p id="levelUpText" style="margin:12px;line-height:1.5"></p><button onclick="nextLevel()" style="padding:18px 36px;background:#f1c40f;border:none;border-radius:10px;font-weight:900;margin-top:10px;font-size:18px">▶️ LANJUT LEVEL BERIKUTNYA!</button></div>
+<div id="win"><h1 style="color:#2ecc71;font-size:34px">KAMU TAMAT 5 LEVEL! 🏆🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI DARI LEVEL 1</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// ===== V22 - 2D MURNI, GAK PAKE THREE.JS, GAK PERLU INTERNET KENCENG =====
-var cv = document.getElementById('gameCanvas');
-var ctx = cv.getContext('2d');
-function resize(){ cv.width = window.innerWidth; cv.height = window.innerHeight; }
-resize(); window.addEventListener('resize', resize);
-
-var player = {x:100, y:500, hp:100, stamina:100, dir:0, moving:false, step:0};
-var keysArr = [], ghosts = [], walls = [], keysCollected=0, keysTotal=3, gameStarted=false, currentLevel=1, startTime=Date.now();
-var joyX=0, joyY=0, running=false, keysDown={}, flashOn=true, scareCooldown=0, soundOn=true, audioCtx=null, lastGhostSound=0;
-var camX=0, camY=0;
-var MAP_W=1200, MAP_H=900;
-
-function showMsg(t){ var m=document.getElementById('msg'); m.innerText=t; m.style.display='block'; setTimeout(function(){m.style.display='none';},3000); }
-
-// ===== SUARA - Sama kayak V21, pake Web Audio doang =====
-function getAudio(){ if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(audioCtx && audioCtx.state=='suspended') audioCtx.resume(); return audioCtx; }
-function playTone(freq,dur,type,vol,slideTo){ if(!soundOn) return; var ac=getAudio(); if(!ac) return; var o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(freq, ac.currentTime); if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, ac.currentTime+dur); g.gain.setValueAtTime(vol||0.15, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.01, ac.currentTime+dur); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+dur); }
-function playKuntilanak(){ if(!soundOn) return; for(var i=0;i<6;i++){ (function(i){ setTimeout(function(){ playTone(900+Math.random()*300,0.08,'sine',0.12,1200); }, i*110); })(i); } }
-function playSundel(){ if(!soundOn) return; playTone(600,0.8,'sawtooth',0.12,1400); setTimeout(function(){ playTone(1400,0.6,'sawtooth',0.10,500); },200); }
-function playPocongS(){ if(!soundOn) return; playTone(80,0.15,'sine',0.25,40); }
-function playGenderuwo(){ if(!soundOn) return; playTone(60,0.8,'sawtooth',0.18,40); }
-function playTuyul(){ if(!soundOn) return; for(var i=0;i<4;i++){ (function(i){ setTimeout(function(){ playTone(700+Math.random()*400,0.07,'square',0.06,900); }, i*90); })(i); } }
-function playKeyS(){ if(!soundOn) return; playTone(800,0.12,'sine',0.15); setTimeout(function(){ playTone(1200,0.15,'sine',0.15); },100); setTimeout(function(){ playTone(1600,0.2,'sine',0.15); },200); }
-function playLevelUpS(){ if(!soundOn) return; [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){ playTone(f,0.25,'sine',0.15); }, i*150); }); }
-function playJumpscareS(){ if(!soundOn) return; playTone(200,0.5,'sawtooth',0.25,800); }
-
-// ===== TOMBOL MULAI - SIMPLE, LANGSUNG JALAN, GAK PAKE SETTIMEOUT, GAK PAKE STARTING! =====
+let scene,camera,renderer,player={x:0,z:26,y:0,rotY:0,hp:100,stamina:100};
+let keys=[],ghosts=[],keysCollected=0,keysTotal=3,gameStarted=false,flashOn=true,startTime=Date.now();
+let joyX=0,joyY=0,running=false,keysDown={},flashLight,senterKecil,scareCooldown=0;
+let unjua,unjuaLegL,unjuaLegR,unjuaArmL,unjuaArmR,unjuaHead,thirdPerson=true,handGroup;
+let walls=[],currentLevel=1,soundOn=true,audioCtx=null,lastFootstep=0,lastGhostSound=0,animStarted=false;
+function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',3000);}
 function startGame(){
-  // Langsung sembunyiin menu, langsung jalan. Gak ada setTimeout, gak ada starting, gak ada cek Three.js!
+  if(gameStarted) return;
   document.getElementById('menu').style.display='none';
-  gameStarted = true;
+  gameStarted=true;
   getAudio();
   initLevel(1);
-  playKuntilanak();
-  showMsg("LEVEL 1 - Kuntilanak doang! Kumpulin 3 kunci!");
+  playKuntilanakLaugh();
+  showMsg("LEVEL 1 - 3D Bagus lagi! Dengerin Kuntilanak ketawa!");
 }
-
+function getAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audioCtx&&audioCtx.state=='suspended')audioCtx.resume();return audioCtx;}
+function playTone(freq,dur,type='sine',vol=0.15,slideTo=null){
+  if(!soundOn)return;let ac=getAudio();if(!ac)return;let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(freq,ac.currentTime);if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,ac.currentTime+dur);g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ac.currentTime+dur);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur);
+}
+function playKuntilanakLaugh(){if(!soundOn)return;let ac=getAudio();if(!ac)return;for(let i=0;i<6;i++){setTimeout(()=>{playTone(900+Math.random()*300,0.08,'sine',0.12,1200);playTone(1200,0.06,'sine',0.08,800);},i*110);}}
+function playSundelScream(){if(!soundOn)return;playTone(600,0.8,'sawtooth',0.12,1400);setTimeout(()=>playTone(1400,0.6,'sawtooth',0.10,500),200);}
+function playPocongJump(){if(!soundOn)return;playTone(80,0.15,'sine',0.25,40);setTimeout(()=>playTone(70,0.15,'sine',0.20,40),200);}
+function playGenderuwoGrowl(){if(!soundOn)return;playTone(60,0.8,'sawtooth',0.18,40);}
+function playTuyulGiggle(){if(!soundOn)return;for(let i=0;i<4;i++){setTimeout(()=>playTone(700+Math.random()*400,0.07,'square',0.06,900),i*90);}}
+function playFootstep(){if(!soundOn)return;let now=Date.now();if(now-lastFootstep<350)return;lastFootstep=now;playTone(90,0.08,'sine',0.08,60);}
+function playKeySound(){if(!soundOn)return;playTone(800,0.12,'sine',0.15);setTimeout(()=>playTone(1200,0.15,'sine',0.15),100);setTimeout(()=>playTone(1600,0.2,'sine',0.15),200);}
+function playLevelUpSound(){if(!soundOn)return;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.25,'sine',0.15),i*150));}
+function playJumpscareSound(){if(!soundOn)return;playTone(200,0.5,'sawtooth',0.25,800);setTimeout(()=>playTone(800,0.3,'sawtooth',0.20,100),100);}
+function isHitWall(x,z){for(let w of walls){if(x>w.minX&&x<w.maxX&&z>w.minZ&&z<w.maxZ)return true;}return false;}
+function textTexture(lines,bg,fg,w=256,h=128){let c=document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,w,h);g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(3,3,w-6,h-6);g.fillStyle=fg;g.textAlign='center';lines.forEach((t,i)=>{g.font='bold '+(i==0?36:26)+'px Arial';g.fillText(t,w/2,50+i*35);});return new THREE.CanvasTexture(c);}
+function faceTexture(){let c=document.createElement('canvas');c.width=128;c.height=128;let g=c.getContext('2d');g.fillStyle='#E8B88A';g.fillRect(0,0,128,128);g.fillStyle='#1a1a1a';g.fillRect(0,0,128,28);g.fillRect(0,0,12,80);g.fillRect(116,0,12,80);g.fillStyle='#fff';g.fillRect(22,55,22,18);g.fillRect(84,55,22,18);g.fillStyle='#000';g.fillRect(28,58,10,12);g.fillRect(90,58,10,12);g.fillStyle='#000';g.fillRect(22,45,22,4);g.fillRect(84,45,22,4);g.fillStyle='#000';g.beginPath();g.arc(64,95,10,0,Math.PI*2);g.fill();return new THREE.CanvasTexture(c);}
+function makeGhostTexture(emoji,color,label){let c=document.createElement('canvas');c.width=128;c.height=160;let g=c.getContext('2d');g.fillStyle=color;g.fillRect(0,0,128,160);g.font='60px Arial';g.textAlign='center';g.fillText(emoji,64,85);g.fillStyle='#fff';g.font='bold 14px Arial';g.fillText(label,64,120);return new THREE.CanvasTexture(c);}
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function getLevelConfig(lv){
-  if(lv==1) return {ghosts:['kuntilanak'], keys:3, speed:1.2, label:'LEVEL 1 - Kuntilanak doang'};
-  if(lv==2) return {ghosts:['kuntilanak','pocong'], keys:3, speed:1.4, label:'LEVEL 2 - Pocong bangun!'};
-  if(lv==3) return {ghosts:['kuntilanak','pocong','genderuwo'], keys:4, speed:1.6, label:'LEVEL 3 - Genderuwo bangun!'};
-  if(lv==4) return {ghosts:['kuntilanak','pocong','genderuwo','sundel'], keys:4, speed:1.8, label:'LEVEL 4 - SUNDEL BOLONG DATANG!'};
-  return {ghosts:['kuntilanak','pocong','genderuwo','sundel','tuyul'], keys:5, speed:2.1, label:'LEVEL 5 FINAL - TUYUL DATANG!'};
+  if(lv==1) return {ghosts:['kuntilanak'], keys:3, speedMul:1.0, fog:14, label:'LEVEL 1 - Kuntilanak doang, santai'};
+  if(lv==2) return {ghosts:['kuntilanak','pocong'], keys:3, speedMul:1.15, fog:12, label:'LEVEL 2 - Pocong bangun! Lebih gelap!'};
+  if(lv==3) return {ghosts:['kuntilanak','pocong','genderuwo'], keys:4, speedMul:1.3, fog:10, label:'LEVEL 3 - Genderuwo bangun! Lebih kenceng!'};
+  if(lv==4) return {ghosts:['kuntilanak','pocong','genderuwo','sundel'], keys:4, speedMul:1.45, fog:9, label:'LEVEL 4 - SUNDEL BOLONG DATANG! Rambut panjang, lari kenceng!'};
+  return {ghosts:['kuntilanak','pocong','genderuwo','sundel','tuyul'], keys:5, speedMul:1.6, fog:8, label:'LEVEL 5 FINAL - TUYUL DATANG! Semua hantu ngebut! Tamatkan!'};
 }
-
-function shuffle(a){ var arr=a.slice(); for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
-
 function initLevel(lv){
-  currentLevel=lv;
-  var cfg=getLevelConfig(lv);
-  keysTotal=cfg.keys; keysCollected=0;
-  document.getElementById('level').innerText=lv;
-  document.getElementById('keys').innerText='0';
-  document.getElementById('keysTotal').innerText=cfg.keys;
-  document.getElementById('minimap').innerHTML='📍 LEVEL '+lv;
-  player.x=MAP_W/2; player.y=MAP_H-60; player.hp=100; player.stamina=100;
-  document.getElementById('hp').innerText='100';
-  // Tembok - Map sekolah, ada lorong, gak bisa tembus!
-  walls=[
-    {x:0,y:0,w:MAP_W,h:20},{x:0,y:MAP_H-20,w:MAP_W,h:20},
-    {x:0,y:0,w:20,h:MAP_H},{x:MAP_W-20,y:0,w:20,h:MAP_H},
-    {x:150,y:200,w:350,h:25},{x:700,y:200,w:350,h:25},
-    {x:150,y:450,w:350,h:25},{x:700,y:450,w:350,h:25},
-    {x:150,y:700,w:350,h:25},{x:700,y:700,w:350,h:25},
-    {x:580,y:200,w:25,h:150},{x:580,y:450,w:25,h:150}
-  ];
-  // Kunci acak
-  var spots=[{x:100,y:100},{x:1100,y:100},{x:100,y:350},{x:1100,y:350},{x:100,y:600},{x:1100,y:600},{x:600,y:100},{x:600,y:350},{x:600,y:800},{x:300,y:600}];
-  var kp=shuffle(spots).slice(0,cfg.keys);
-  keysArr=[]; for(var i=0;i<kp.length;i++){ keysArr.push({x:kp[i].x, y:kp[i].y, taken:false}); }
-  // Hantu
-  var ghostDefs={
-    kuntilanak:{emoji:'👻', speed:1.2, size:36, sound:'kuntilanak', name:'KUNTILANAK'},
-    pocong:{emoji:'🧟', speed:1.4, size:36, sound:'pocong', name:'POCONG'},
-    genderuwo:{emoji:'👹', speed:1.7, size:48, sound:'genderuwo', name:'GENDERUWO'},
-    sundel:{emoji:'🧛‍♀️', speed:2.1, size:38, sound:'sundel', name:'SUNDEL BOLONG'},
-    tuyul:{emoji:'👶', speed:2.6, size:26, sound:'tuyul', name:'TUYUL'}
-  };
-  ghosts=[];
-  var hSpots=shuffle(spots);
-  for(var j=0;j<cfg.ghosts.length;j++){
-    var d=ghostDefs[cfg.ghosts[j]];
-    ghosts.push({x:hSpots[j].x, y:hSpots[j].y, homeX:hSpots[j].x, homeY:hSpots[j].y, emoji:d.emoji, speed:d.speed*cfg.speed/1.5, size:d.size, sound:d.sound, name:d.name, chasing:false, sleepUntil:0, phase:Math.random()*10});
-  }
-  showMsg(cfg.label);
-}
-
-function nextLevel(){
-  document.getElementById('levelUp').style.display='none';
-  if(currentLevel>=5){ document.getElementById('win').style.display='flex'; document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp; gameStarted=false; return; }
+  currentLevel=lv;let cfg=getLevelConfig(lv);keysTotal=cfg.keys;keysCollected=0;
+  document.getElementById('level').innerText=lv;document.getElementById('keys').innerText='0';document.getElementById('keysTotal').innerText=cfg.keys;
+  document.getElementById('minimap').innerHTML='📍 LEVEL '+lv+' - '+cfg.label;
   gameStarted=true;
-  initLevel(currentLevel+1);
-  playLevelUpS();
-}
-
-function isHitWall(x,y){
-  for(var i=0;i<walls.length;i++){ var w=walls[i]; if(x>w.x-12 && x<w.x+w.w+12 && y>w.y-12 && y<w.y+w.h+12) return true; }
-  return false;
-}
-
-function doJumpscare(emoji){
-  if(Date.now()-scareCooldown<8000) return;
-  scareCooldown=Date.now(); playJumpscareS();
-  var js=document.getElementById('jumpscare');
-  document.getElementById('jsEmoji').innerHTML=emoji+'<br><span style="font-size:30px;color:red">KETANGKEP! -20 HP</span>';
-  js.style.display='flex'; setTimeout(function(){ js.style.display='none'; },700);
-  player.hp-=20; document.getElementById('hp').innerText=Math.max(0,player.hp);
-  if(player.hp<=0){ alert("KAMU KETANGKEP! 😱"); location.reload(); }
-}
-
-function playGhostSound(type){
-  if(Date.now()-lastGhostSound<3000) return; lastGhostSound=Date.now();
-  if(type=='kuntilanak') playKuntilanak();
-  else if(type=='sundel') playSundel();
-  else if(type=='pocong') playPocongS();
-  else if(type=='genderuwo') playGenderuwo();
-  else if(type=='tuyul') playTuyul();
-}
-
-// ===== KONTROL =====
-window.addEventListener('keydown', function(e){ keysDown[e.key.toLowerCase()]=true; if(e.key.toLowerCase()=='f') toggleFlash(); });
-window.addEventListener('keyup', function(e){ keysDown[e.key.toLowerCase()]=false; });
-function toggleFlash(){ flashOn=!flashOn; document.getElementById('btnFlash').style.opacity=flashOn?1:0.4; showMsg(flashOn?"Senter NYALA 🔦":"Senter MATI!"); }
-var joy=document.getElementById('joy'), knob=document.getElementById('knob');
-joy.addEventListener('touchmove', function(e){ e.stopPropagation(); var t=e.touches[0]; var r=joy.getBoundingClientRect(); var dx=t.clientX-(r.left+55), dy=t.clientY-(r.top+55); var l=Math.sqrt(dx*dx+dy*dy); if(l>35){ dx=dx/l*35; dy=dy/l*35; } knob.style.left=(35+dx)+'px'; knob.style.top=(35+dy)+'px'; joyX=dx/35; joyY=dy/35; }, {passive:true});
-joy.addEventListener('touchend', function(){ joyX=0; joyY=0; knob.style.left='35px'; knob.style.top='35px'; });
-var runBtn=document.getElementById('btnRun');
-runBtn.addEventListener('touchstart', function(){ running=true; }, {passive:true}); runBtn.addEventListener('touchend', function(){ running=false; });
-runBtn.addEventListener('mousedown', function(){ running=true; }); runBtn.addEventListener('mouseup', function(){ running=false; });
-document.getElementById('btnFlash').addEventListener('click', toggleFlash);
-document.getElementById('btnSound').addEventListener('click', function(){ soundOn=!soundOn; document.getElementById('btnSound').innerHTML=soundOn?'🔊':'🔇'; showMsg(soundOn?"Suara NYALA!":"Suara MATI"); if(soundOn) playKuntilanak(); });
-
-// ===== GAME LOOP 2D =====
-function loop(){
-  requestAnimationFrame(loop);
-  // Selalu gambar, walau belum mulai, biar gak hitam doang
-  ctx.fillStyle='#1a2a1a'; ctx.fillRect(0,0,cv.width,cv.height);
-  if(!gameStarted){
-    ctx.fillStyle='#fff'; ctx.font='bold 20px Arial'; ctx.textAlign='center';
-    ctx.fillText('Pencet MULAI MAIN buat main!', cv.width/2, cv.height/2);
+  if(scene){
+    ghosts.forEach(g=>scene.remove(g));ghosts=[];
+    keys.forEach(k=>scene.remove(k));keys=[];
+    player.x=0;player.z=26;player.hp=100;player.stamina=100;document.getElementById('hp').innerText='100';
+    if(unjua) unjua.position.set(0,0,26);
+    scene.fog=new THREE.Fog(0x0a1510,2,cfg.fog);
+    spawnKeysAndGhosts(cfg);
+    showMsg(cfg.label);
     return;
   }
-  // Gerak
-  var mx=0, mz=0;
-  if(keysDown['w']) mz=-1; if(keysDown['s']) mz=1; if(keysDown['a']) mx=-1; if(keysDown['d']) mx=1;
-  mx+=joyX; mz+=joyY;
-  var isRunning=running||keysDown['shift'];
-  if(isRunning && (mx||mz) && player.stamina>0){ player.stamina-=0.6; } else { player.stamina=Math.min(100, player.stamina+0.3); }
-  document.getElementById('stamina').style.width=player.stamina+'%';
-  var speed=isRunning?4.2:2.6; if(player.stamina<=0) speed=1.6;
-  var nx=player.x+mx*speed, ny=player.y+mz*speed;
-  player.moving=(mx||mz);
-  if(player.moving){ player.dir=Math.atan2(mz,mx); player.step+=isRunning?0.3:0.18; }
-  // Tabrakan tembok - gak bisa tembus!
-  if(!isHitWall(nx, player.y)) player.x=nx;
-  if(!isHitWall(player.x, ny)) player.y=ny;
-  player.x=Math.max(30, Math.min(MAP_W-30, player.x));
-  player.y=Math.max(30, Math.min(MAP_H-30, player.y));
-  // Kamera ngikutin Unjua, tapi gak keluar map
-  camX=Math.max(0, Math.min(MAP_W-cv.width, player.x-cv.width/2));
-  camY=Math.max(0, Math.min(MAP_H-cv.height, player.y-cv.height/2));
-  // Kalau layar lebih gede dari map, tengahin
-  if(MAP_W<cv.width) camX=(MAP_W-cv.width)/2;
-  if(MAP_H<cv.height) camY=(MAP_H-cv.height)/2;
-  // Gambar lantai
-  ctx.fillStyle='#2a3a2a'; ctx.fillRect(-camX, -camY, MAP_W, MAP_H);
-  // Gambar garis lapangan
-  ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=1;
-  for(var gx=0; gx<MAP_W; gx+=100){ ctx.beginPath(); ctx.moveTo(gx-camX, -camY); ctx.lineTo(gx-camX, MAP_H-camY); ctx.stroke(); }
-  for(var gy=0; gy<MAP_H; gy+=100){ ctx.beginPath(); ctx.moveTo(-camX, gy-camY); ctx.lineTo(MAP_W-camX, gy-camY); ctx.stroke(); }
-  // Gambar tembok
-  for(var wi=0; wi<walls.length; wi++){ var w=walls[wi]; ctx.fillStyle='#5a4a35'; ctx.fillRect(w.x-camX, w.y-camY, w.w, w.h); ctx.fillStyle='#7a6a55'; ctx.fillRect(w.x-camX, w.y-camY, w.w, 4); }
-  // Gambar gerbang
-  ctx.fillStyle='#00aa00'; ctx.fillRect(MAP_W/2-60-camX, 0-camY, 120, 18);
-  ctx.fillStyle='#fff'; ctx.font='bold 12px Arial'; ctx.textAlign='center'; ctx.fillText('GERBANG', MAP_W/2-camX, 14-camY);
-  // Gambar kunci
-  for(var ki=0; ki<keysArr.length; ki++){
-    var k=keysArr[ki]; if(k.taken) continue;
-    var bob=Math.sin(Date.now()*0.005)*4;
-    ctx.font='28px Arial'; ctx.fillText('🔑', k.x-camX, k.y-camY+bob);
-    var d=Math.hypot(k.x-player.x, k.y-player.y);
-    if(d<30){ k.taken=true; keysCollected++; document.getElementById('keys').innerText=keysCollected; playKeyS(); showMsg("Dapat kunci! "+keysCollected+"/"+keysTotal+" 🔑"); if(keysCollected>=keysTotal){ if(currentLevel>=5){ document.getElementById('win').style.display='flex'; document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp; gameStarted=false; } else { document.getElementById('levelUp').style.display='flex'; document.getElementById('levelUpNum').innerText=currentLevel+1; document.getElementById('levelUpText').innerText=getLevelConfig(currentLevel+1).label; playLevelUpS(); gameStarted=false; } } }
-  }
-  // Gambar hantu
-  var time=Date.now()*0.001;
-  for(var gi=0; gi<ghosts.length; gi++){
-    var g=ghosts[gi];
-    var dx=player.x-g.x, dz=player.y-g.y; var dist=Math.hypot(dx,dz);
-    var distHome=Math.hypot(player.x-g.homeX, player.y-g.homeY);
-    var active=false; if(distHome<180) active=true; if(distHome>280 && g.chasing) g.chasing=false;
-    if(active){ g.chasing=true; if(dist<250) playGhostSound(g.sound); }
-    if(g.sleepUntil && Date.now()<g.sleepUntil) active=false;
-    if(!g.chasing){
-      var dxH=g.homeX-g.x, dzH=g.homeY-g.y; var dH=Math.hypot(dxH,dzH);
-      if(dH>2){ var nnx=g.x+dxH/dH*0.5, nny=g.y+dzH/dH*0.5; if(!isHitWall(nnx,nny)){ g.x=nnx; g.y=nny; } }
-    } else if(active){
-      var cs=g.speed; var nnx2=g.x+dx/dist*cs, nny2=g.y+dz/dist*cs;
-      if(!isHitWall(nnx2,nny2)){ g.x=nnx2; g.y=nny2; }
-    }
-    // Gambar hantu
-    var bob2=Math.sin(time*3+g.phase)*4;
-    ctx.font=g.size+'px Arial'; ctx.textAlign='center';
-    // Bayangan merah kalau ngejar
-    if(g.chasing){ ctx.fillStyle='rgba(255,0,0,0.2)'; ctx.beginPath(); ctx.arc(g.x-camX, g.y-camY, 30, 0, Math.PI*2); ctx.fill(); }
-    ctx.fillText(g.emoji, g.x-camX, g.y-camY+bob2);
-    ctx.font='bold 10px Arial'; ctx.fillStyle='#fff'; ctx.fillText(g.name, g.x-camX, g.y-camY+28);
-    if(dist<28){ doJumpscare(g.emoji); g.x-=dx/dist*150; g.y-=dz/dist*150; g.sleepUntil=Date.now()+5000; g.chasing=false; showMsg("KABUR! "+g.name+" tidur 5 detik!"); }
-  }
-  // Gambar Unjua - 2D dari atas, ada badan + arah hadap
-  var px=player.x-camX, py=player.y-camY;
-  // Senter - lingkaran terang
-  if(flashOn){
-    var grd=ctx.createRadialGradient(px,py,10,px,py,180);
-    grd.addColorStop(0,'rgba(255,255,200,0.25)'); grd.addColorStop(1,'rgba(255,255,200,0)');
-    ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(px,py,180,0,Math.PI*2); ctx.fill();
-  } else {
-    ctx.fillStyle='rgba(0,0,0,0.4)'; ctx.fillRect(0,0,cv.width,cv.height);
-  }
-  // Bayangan Unjua
-  ctx.fillStyle='rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(px, py+14, 16, 6, 0, 0, Math.PI*2); ctx.fill();
-  // Badan Unjua - ayun kaki kalau jalan
-  var legSwing=player.moving ? Math.sin(player.step)*6 : 0;
-  ctx.fillStyle='#1a2a4a'; ctx.fillRect(px-10, py+2+legSwing*0.3, 8, 12); ctx.fillRect(px+2, py+2-legSwing*0.3, 8, 12);
-  ctx.fillStyle='#2a6a2a'; ctx.fillRect(px-11, py-8, 22, 14);
-  ctx.fillStyle='#E8B88A'; ctx.beginPath(); ctx.arc(px, py-14, 10, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle='#111'; ctx.fillRect(px-10, py-24, 20, 6);
-  ctx.fillStyle='#ff0000'; ctx.fillRect(px-10, py-19, 20, 3);
-  // Arah hadap - panah kecil
-  var ax=Math.cos(player.dir), ay=Math.sin(player.dir);
-  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(px+ax*18, py-10+ay*18, 3, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle='#fff'; ctx.font='bold 11px Arial'; ctx.fillText('UNJUA', px, py-32);
-  // Timer
-  var el=Math.floor((Date.now()-startTime)/1000);
-  document.getElementById('timer').innerText=String(Math.floor(el/60)).padStart(2,'0')+":"+String(el%60).padStart(2,'0');
+  init(cfg);
+  if(!animStarted){animStarted=true;animate();}
 }
-loop();
+function spawnKeysAndGhosts(cfg){
+  let allKeySpots=[{x:-22,z:20},{x:22,z:20},{x:-22,z:0},{x:22,z:0},{x:-22,z:-20},{x:22,z:-20},{x:0,z:15},{x:0,z:-15},{x:0,z:0},{x:-15,z:10},{x:15,z:-10}];
+  let keyPos=shuffle(allKeySpots).slice(0,cfg.keys);
+  keyPos.forEach(p=>{let k=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.7,0.2),new THREE.MeshBasicMaterial({color:0xffd700}));k.position.set(p.x,1,p.z);scene.add(k);keys.push(k);});
+  let allHidingSpots=[{x:-22,z:20},{x:22,z:20},{x:-22,z:0},{x:22,z:0},{x:-22,z:-20},{x:22,z:-20},{x:0,z:15},{x:0,z:-15},{x:0,z:0},{x:-15,z:10},{x:15,z:-10}];
+  let pickedSpots=shuffle(allHidingSpots).slice(0,5);
+  let ghostDefs={
+    kuntilanak:{png:'kuntilanak.png',webp:'kuntilanak.webp',emoji:'👻',color:'#ffffff',label:'KUNTILANAK',speed:2.0,scale:1.8,scare:'👻',sound:'kuntilanak'},
+    pocong:{png:'pocong.png',webp:'pocong.webp',emoji:'🧟',color:'#eeeeee',label:'POCONG',speed:2.3,scale:1.6,scare:'🧟',sound:'pocong'},
+    genderuwo:{png:'genderuwo.png',webp:'genderuwo.webp',emoji:'👹',color:'#222222',label:'GENDERUWO',speed:2.8,scale:2.8,scare:'👹',sound:'genderuwo'},
+    sundel:{png:'sundel.png',webp:'sundel.webp',emoji:'🧛‍♀️',color:'#ffffff',label:'SUNDEL BOLONG',speed:3.4,scale:1.9,scare:'🧛‍♀️',sound:'sundel'},
+    tuyul:{png:'tuyul.png',webp:'tuyul.webp',emoji:'👶',color:'#E8B88A',label:'TUYUL',speed:4.2,scale:1.0,scare:'👶',sound:'tuyul'}
+  };
+  cfg.ghosts.forEach((gName,idx)=>{
+    let d=ghostDefs[gName];let spot=pickedSpots[idx];
+    makeGhost(d.png,d.webp,d.emoji,d.color,d.label,spot.x,spot.z,d.speed*cfg.speedMul,d.scale,d.scare,spot.x,spot.z,d.sound);
+  });
+}
+function nextLevel(){
+  document.getElementById('levelUp').style.display='none';
+  getAudio();
+  if(currentLevel>=5){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp+" | Kamu tamat 5 level!";gameStarted=false;return;}
+  gameStarted=true;
+  initLevel(currentLevel+1);
+  playLevelUpSound();
+}
+function init(cfg){
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1510);scene.fog=new THREE.Fog(0x0a1510,2,cfg.fog);
+  camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,100);
+  renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+  renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);
+  document.getElementById('game').appendChild(renderer.domElement);
+  scene.add(new THREE.AmbientLight(0x99aabb,1.2));
+  let lamp1=new THREE.PointLight(0xfff2cc,0.8,25);lamp1.position.set(0,3.5,15);scene.add(lamp1);
+  let lamp2=new THREE.PointLight(0xfff2cc,0.6,20);lamp2.position.set(0,3.5,-10);scene.add(lamp2);
+  flashLight=new THREE.SpotLight(0xffffff,2.8,25,0.6,0.4,0.8);scene.add(flashLight);scene.add(flashLight.target);
+  senterKecil=new THREE.PointLight(0xfff2cc,0.8,10);scene.add(senterKecil);
+  unjua=new THREE.Group();
+  let skinMat=new THREE.MeshLambertMaterial({color:0xE8B88A});
+  let shirtMat=new THREE.MeshLambertMaterial({color:0x2a6a2a});
+  let pantsMat=new THREE.MeshLambertMaterial({color:0x1a2a4a});
+  let shoeMat=new THREE.MeshLambertMaterial({color:0x111111});
+  let hairMat=new THREE.MeshLambertMaterial({color:0x111111});
+  unjuaLegL=new THREE.Group();unjuaLegL.position.set(-0.14,0.60,0);
+  let legL=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.60,0.16),pantsMat);legL.position.y=-0.30;unjuaLegL.add(legL);
+  let shoeL=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.10,0.30),shoeMat);shoeL.position.set(0,-0.60,0.05);unjuaLegL.add(shoeL);
+  unjua.add(unjuaLegL);
+  unjuaLegR=new THREE.Group();unjuaLegR.position.set(0.14,0.60,0);
+  let legR=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.60,0.16),pantsMat);legR.position.y=-0.30;unjuaLegR.add(legR);
+  let shoeR=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.10,0.30),shoeMat);shoeR.position.set(0,-0.60,0.05);unjuaLegR.add(shoeR);
+  unjua.add(unjuaLegR);
+  let body=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.70,0.28),shirtMat);body.position.y=0.95;unjua.add(body);
+  let collar=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.08,0.30),new THREE.MeshLambertMaterial({color:0xffffff}));collar.position.set(0,1.32,0);unjua.add(collar);
+  let backCanvas=document.createElement('canvas');backCanvas.width=128;backCanvas.height=32;let bg=backCanvas.getContext('2d');bg.fillStyle='#ffffff';bg.font='bold 22px Arial';bg.textAlign='center';bg.fillText('UNJUA',64,24);
+  let backTag=new THREE.Mesh(new THREE.PlaneGeometry(0.40,0.10),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(backCanvas)}));backTag.position.set(0,1.10,-0.15);backTag.rotation.y=Math.PI;unjua.add(backTag);
+  unjuaArmL=new THREE.Group();unjuaArmL.position.set(-0.36,1.20,0);
+  let armL=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.50,0.12),shirtMat);armL.position.y=-0.22;unjuaArmL.add(armL);
+  let handL=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.13,0.13),skinMat);handL.position.y=-0.50;unjuaArmL.add(handL);
+  unjua.add(unjuaArmL);
+  unjuaArmR=new THREE.Group();unjuaArmR.position.set(0.36,1.20,0);
+  let armR=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.50,0.12),shirtMat);armR.position.y=-0.22;unjuaArmR.add(armR);
+  let handR=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.13,0.13),skinMat);handR.position.y=-0.50;unjuaArmR.add(handR);
+  let senterDiTangan=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.20,8),new THREE.MeshLambertMaterial({color:0x222222}));senterDiTangan.rotation.x=Math.PI/2;senterDiTangan.position.set(0,-0.50,-0.16);unjuaArmR.add(senterDiTangan);
+  unjua.add(unjuaArmR);
+  unjuaHead=new THREE.Group();unjuaHead.position.set(0,1.55,0);
+  let head=new THREE.Mesh(new THREE.BoxGeometry(0.40,0.40,0.36),skinMat);unjuaHead.add(head);
+  let faceMat=new THREE.MeshBasicMaterial({map:faceTexture()});
+  let unjuaFace=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.36),faceMat);unjuaFace.position.set(0,0,0.19);unjuaFace.rotation.y=0;unjuaHead.add(unjuaFace);
+  let hairTop=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.12,0.38),hairMat);hairTop.position.y=0.20;unjuaHead.add(hairTop);
+  let hairBack=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.32,0.06),hairMat);hairBack.position.set(0,0.02,-0.19);unjuaHead.add(hairBack);
+  let headband=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.06,0.38),new THREE.MeshLambertMaterial({color:0xff0000}));headband.position.y=0.15;unjuaHead.add(headband);
+  unjua.add(unjuaHead);
+  let nameCanvas=document.createElement('canvas');nameCanvas.width=256;nameCanvas.height=64;let ng=nameCanvas.getContext('2d');ng.fillStyle='rgba(0,0,0,0.7)';ng.fillRect(0,0,256,64);ng.fillStyle='#fff';ng.font='bold 32px Arial';ng.textAlign='center';ng.fillText('UNJUA',128,42);
+  let nameTag=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(nameCanvas)}));nameTag.position.set(0,2.10,0);nameTag.scale.set(0.9,0.22,1);unjua.add(nameTag);
+  unjua.position.set(player.x,0,player.z);unjua.rotation.y=Math.PI;scene.add(unjua);
+  handGroup=new THREE.Group();camera.add(handGroup);scene.add(camera);handGroup.visible=false;
+  let floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshLambertMaterial({color:0x5a5a4a}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+  let lapangan=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.MeshLambertMaterial({color:0x7a7a6a}));lapangan.rotation.x=-Math.PI/2;lapangan.position.set(0,0.02,0);scene.add(lapangan);
+  let ceil=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshLambertMaterial({color:0x222222}));ceil.rotation.x=Math.PI/2;ceil.position.y=4;scene.add(ceil);
+  for(let x of [-10,0,10]){let beam=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.2,50),new THREE.MeshBasicMaterial({color:0x111111}));beam.position.set(x,3.9,0);scene.add(beam);}
+  let wallMat=new THREE.MeshLambertMaterial({color:0x4a6a55});
+  let wallMatDark=new THREE.MeshLambertMaterial({color:0x33473a});
+  let wallMatBrown=new THREE.MeshLambertMaterial({color:0x5a4a35});
+  function wall(w,h,d,x,y,z,mat){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||wallMat);m.position.set(x,y,z);scene.add(m);walls.push({minX:x-w/2-0.3,maxX:x+w/2+0.3,minZ:z-d/2-0.3,maxZ:z+d/2+0.3});return m;}
+  wall(56,4,0.5,0,2,-28,wallMat);wall(56,4,0.5,0,2,28,wallMat);
+  wall(0.5,4,56,-27,2,0,wallMatDark);wall(0.5,4,56,27,2,0,wallMatDark);
+  wall(20,4,0.5,-15,2,10,wallMatBrown);wall(20,4,0.5,15,2,10,wallMatBrown);
+  wall(20,4,0.5,-15,2,-10,wallMatBrown);wall(20,4,0.5,15,2,-10,wallMatBrown);
+  wall(0.5,4,8,-18,2,20,wallMatBrown);wall(0.5,4,8,18,2,20,wallMatBrown);
+  wall(0.5,4,8,-18,2,-20,wallMatBrown);wall(0.5,4,8,18,2,-20,wallMatBrown);
+  function locker(x,z,rotY){let g=new THREE.Group();for(let i=0;i<3;i++){let l=new THREE.Mesh(new THREE.BoxGeometry(0.8,2.2,0.5),new THREE.MeshLambertMaterial({color:0x5a6a5a}));l.position.set(i*0.85,1.1,0);g.add(l);}g.position.set(x,0,z);g.rotation.y=rotY;scene.add(g);walls.push({minX:x-1.5,maxX:x+1.5,minZ:z-0.6,maxZ:z+0.6});}
+  locker(-26.5,15,0);locker(26.5,-10,Math.PI);locker(-26.5,-15,0);locker(26.5,15,Math.PI);
+  function sign(tex,x,y,z,rotY,w=2,h=1){let m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(x,y,z);m.rotation.y=rotY;scene.add(m);}
+  sign(textTexture(['KELAS 3-B'],'#e8d44a','#000'),-26.7,2.8,20,Math.PI/2);
+  sign(textTexture(['KANTIN'],'#ffaa00','#000'),26.7,2.8,0,-Math.PI/2);
+  sign(textTexture(['PERPUSTAKAAN'],'#ffffff','#0000aa'),-26.7,2.8,-20,Math.PI/2,2.2,0.8);
+  sign(textTexture(['KELUAR ->'],'#0a3a0a','#ffffff'),0,3.2,27.7,Math.PI,2.2,0.7);
+  let gate=new THREE.Mesh(new THREE.BoxGeometry(3,3.5,0.3),new THREE.MeshBasicMaterial({color:0x00aa00}));gate.position.set(0,1.75,27.7);scene.add(gate);
+  spawnKeysAndGhosts(cfg);
+  addEventListener('keydown',e=>{keysDown[e.key.toLowerCase()]=true;if(e.key.toLowerCase()=='f')toggleFlash();});
+  addEventListener('keyup',e=>{keysDown[e.key.toLowerCase()]=false;});
+  let lastX=null;
+  renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length==1){let t=e.touches[0];if(t.clientX<innerWidth*0.5)return;if(lastX!==null)player.rotY-=(t.clientX-lastX)*0.006;lastX=t.clientX;}},{passive:true});
+  renderer.domElement.addEventListener('touchend',()=>lastX=null);
+  let joy=document.getElementById('joy'),knob=document.getElementById('knob');
+  joy.addEventListener('touchmove',e=>{e.stopPropagation();let t=e.touches[0];let r=joy.getBoundingClientRect();let dx=t.clientX-(r.left+55),dy=t.clientY-(r.top+55);let l=Math.sqrt(dx*dx+dy*dy);if(l>35){dx=dx/l*35;dy=dy/l*35;}knob.style.left=(35+dx)+'px';knob.style.top=(35+dy)+'px';joyX=dx/35;joyY=dy/35;},{passive:true});
+  joy.addEventListener('touchend',()=>{joyX=0;joyY=0;knob.style.left='35px';knob.style.top='35px';});
+  let runBtn=document.getElementById('btnRun');
+  runBtn.addEventListener('touchstart',()=>running=true,{passive:true});runBtn.addEventListener('touchend',()=>running=false);
+  runBtn.addEventListener('mousedown',()=>running=true);runBtn.addEventListener('mouseup',()=>running=false);
+  document.getElementById('btnFlash').addEventListener('click',toggleFlash);
+  document.getElementById('btnLook').addEventListener('click',()=>{player.rotY+=Math.PI/2;});
+  document.getElementById('btnView').addEventListener('click',()=>{thirdPerson=!thirdPerson;unjua.visible=thirdPerson;handGroup.visible=!thirdPerson;document.getElementById('btnView').innerHTML=thirdPerson?'3RD<br>PERSON':'1ST<br>PERSON';showMsg(thirdPerson?"Mode: Liat Unjua!":"Mode: Tangan doang");});
+  document.getElementById('btnSound').addEventListener('click',()=>{soundOn=!soundOn;document.getElementById('btnSound').innerHTML=soundOn?'🔊':'🔇';showMsg(soundOn?"Suara NYALA!":"Suara MATI");if(soundOn)playKuntilanakLaugh();});
+}
+function toggleFlash(){flashOn=!flashOn;flashLight.intensity=flashOn?2.8:0;senterKecil.intensity=flashOn?0.8:0.3;document.getElementById('btnFlash').style.opacity=flashOn?1:0.4;showMsg(flashOn?"Senter NYALA 🔦":"Senter MATI!");}
+function doJumpscare(emoji){if(Date.now()-scareCooldown<8000)return;scareCooldown=Date.now();playJumpscareSound();let js=document.getElementById('jumpscare');document.getElementById('jsEmoji').innerHTML=emoji+'<br><span style="font-size:30px;color:red">KETANGKEP! -20 HP</span>';js.style.display='flex';setTimeout(()=>js.style.display='none',700);player.hp-=20;document.getElementById('hp').innerText=Math.max(0,player.hp);if(player.hp<=0){alert("KAMU KETANGKEP! 😱 Coba lagi dari Level "+currentLevel+"!");location.reload();}}
+function makeGhost(imgPng,imgWebp,emoji,color,label,x,z,speed,scale,scareEmoji,homeX,homeZ,soundType){
+  let mat=new THREE.SpriteMaterial({map:makeGhostTexture(emoji,color,label),transparent:false});
+  let spr=new THREE.Sprite(mat);spr.position.set(x,1.6,z);spr.scale.set(scale,scale*1.4,1);
+  spr.userData={speed:speed,scare:scareEmoji,baseY:1.6,phase:Math.random()*10,homeX:homeX,homeZ:homeZ,chasing:false,sleepUntil:0,sound:soundType,label:label};
+  scene.add(spr);ghosts.push(spr);
+  let loader=new THREE.TextureLoader();loader.load(imgPng,(t)=>{spr.material.map=t;spr.material.needsUpdate=true;},undefined,()=>{loader.load(imgWebp,(t2)=>{spr.material.map=t2;spr.material.needsUpdate=true;},undefined,()=>{});});
+  return spr;
+}
+function playGhostSound(type){
+  if(Date.now()-lastGhostSound<3000)return;lastGhostSound=Date.now();
+  if(type=='kuntilanak')playKuntilanakLaugh();
+  else if(type=='sundel')playSundelScream();
+  else if(type=='pocong')playPocongJump();
+  else if(type=='genderuwo')playGenderuwoGrowl();
+  else if(type=='tuyul')playTuyulGiggle();
+}
+function animate(){
+  requestAnimationFrame(animate);
+  if(!gameStarted) return;
+  let mx=0,mz=0;if(keysDown['w'])mz=-1;if(keysDown['s'])mz=1;if(keysDown['a'])mx=-1;if(keysDown['d'])mx=1;mx+=joyX;mz+=joyY;
+  let isRunning=running||keysDown['shift'];
+  if(isRunning&&(mx||mz)&&player.stamina>0){player.stamina-=0.6;}else{player.stamina=Math.min(100,player.stamina+0.3);}
+  document.getElementById('stamina').style.width=player.stamina+'%';
+  let speed=isRunning?0.16:0.09;if(player.stamina<=0)speed=0.06;
+  let fwdX=-Math.sin(player.rotY), fwdZ=-Math.cos(player.rotY);
+  let rightX=Math.cos(player.rotY), rightZ=-Math.sin(player.rotY);
+  let forwardAmount=-mz, rightAmount=mx;
+  let wx=(fwdX*forwardAmount + rightX*rightAmount)*speed;
+  let wz=(fwdZ*forwardAmount + rightZ*rightAmount)*speed;
+  let moving=(mx||mz);
+  if(moving) playFootstep();
+  if(unjua){
+    unjua.position.set(player.x,0,player.z);
+    if(moving){
+      let moveAngle=Math.atan2(wx,wz);
+      let diff=moveAngle-unjua.rotation.y;
+      while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;
+      unjua.rotation.y+=diff*0.2;
+    }
+    if(moving){
+      let swingSpeed=isRunning?18:10;let swingAmount=isRunning?0.8:0.5;let s=Math.sin(Date.now()*0.001*swingSpeed);
+      unjuaLegL.rotation.x=s*swingAmount;unjuaLegR.rotation.x=-s*swingAmount;
+      unjuaArmL.rotation.x=-s*swingAmount*0.8;unjuaArmR.rotation.x=s*swingAmount*0.3;
+      unjua.position.y=Math.abs(Math.sin(Date.now()*0.001*swingSpeed))*0.05;
+      unjuaHead.rotation.z=Math.sin(Date.now()*0.001*swingSpeed)*0.03;
+    } else {
+      unjuaLegL.rotation.x*=0.8;unjuaLegR.rotation.x*=0.8;unjuaArmL.rotation.x*=0.8;unjuaArmR.rotation.x*=0.8;
+      unjua.position.y=Math.sin(Date.now()*0.002)*0.01;unjuaHead.rotation.z=0;
+      unjuaHead.rotation.y=Math.sin(Date.now()*0.001)*0.1;
+    }
+  }
+  let nextX=player.x+wx, nextZ=player.z+wz;
+  nextX=Math.max(-26,Math.min(26,nextX));nextZ=Math.max(-27,Math.min(27,nextZ));
+  if(!isHitWall(nextX,player.z)) player.x=nextX;
+  if(!isHitWall(player.x,nextZ)) player.z=nextZ;
+  if(thirdPerson){
+    let camFwdX=-Math.sin(player.rotY), camFwdZ=-Math.cos(player.rotY);
+    let camDist=3.5;
+    for(let d=3.5; d>=0.8; d-=0.5){let tryX=player.x - camFwdX*d, tryZ=player.z - camFwdZ*d;if(!isHitWall(tryX,tryZ)){camDist=d;break;}}
+    let camX=player.x - camFwdX*camDist;let camZ=player.z - camFwdZ*camDist;let camY=2.4;
+    camera.position.set(camX,camY,camZ);
+    camera.lookAt(player.x + camFwdX*4, 1.0, player.z + camFwdZ*4);
+  } else {
+    camera.position.set(player.x,1.6,player.z);camera.rotation.set(0,player.rotY,0,'YXZ');
+  }
+  flashLight.position.set(player.x,1.5,player.z);senterKecil.position.set(player.x,1.5,player.z);
+  let unjuaDirX=Math.sin(unjua?unjua.rotation.y:player.rotY),unjuaDirZ=Math.cos(unjua?unjua.rotation.y:player.rotY);
+  flashLight.target.position.set(player.x+unjuaDirX*5,0.5,player.z+unjuaDirZ*5);
+  keys.forEach(k=>{if(k.visible){k.rotation.y+=0.05;k.position.y=1+Math.sin(Date.now()*0.005)*0.2;let d=Math.hypot(k.position.x-player.x,k.position.z-player.z);if(d<1){k.visible=false;keysCollected++;document.getElementById('keys').innerText=keysCollected;playKeySound();showMsg("Dapat kunci! "+keysCollected+"/"+keysTotal+" 🔑");if(keysCollected>=keysTotal){gameStarted=false;if(currentLevel>=5){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp;gameStarted=false;}else{document.getElementById('levelUp').style.display='flex';document.getElementById('levelUpNum').innerText=currentLevel+1;document.getElementById('levelUpText').innerText=getLevelConfig(currentLevel+1).label+"<br>Kunci: "+getLevelConfig(currentLevel+1).keys+" | Hantu: "+getLevelConfig(currentLevel+1).ghosts.length;playLevelUpSound();gameStarted=false;}}}});
+  let time=Date.now()*0.001;
+  ghosts.forEach((g,i)=>{
+    let dx=player.x-g.position.x,dz=player.z-g.position.z;let dist=Math.hypot(dx,dz);let homeX=g.userData.homeX,homeZ=g.userData.homeZ;let distHome=Math.hypot(player.x-homeX,player.z-homeZ);let active=false;if(distHome<4.5)active=true;if(distHome>7&&g.userData.chasing){g.userData.chasing=false;}
+    if(active){g.userData.chasing=true;if(dist<8)playGhostSound(g.userData.sound);}
+    if(g.userData.sleepUntil&&Date.now()<g.userData.sleepUntil)active=false;
+    if(!g.userData.chasing){let dxH=homeX-g.position.x,dzH=homeZ-g.position.z;let dH=Math.hypot(dxH,dzH);if(dH>0.2){let nx=g.position.x+dxH/dH*0.02, nz=g.position.z+dzH/dH*0.02;if(!isHitWall(nx,nz)){g.position.x=nx;g.position.z=nz;}}g.position.y=g.userData.baseY+Math.sin(time*2+g.userData.phase)*0.1;return;}
+    if(!active)return;let chaseSpeed=g.userData.speed*0.038;let nx=g.position.x+dx/dist*chaseSpeed, nz=g.position.z+dz/dist*chaseSpeed;if(!isHitWall(nx,nz)){g.position.x=nx;g.position.z=nz;}
+    if(g.userData.sound=='kuntilanak'){g.position.y=1.7+Math.sin(time*6+g.userData.phase)*0.25;}
+    else if(g.userData.sound=='pocong'){g.position.y=1.4+Math.abs(Math.sin(time*7))*0.6;g.rotation.z=Math.sin(time*7)*0.08;}
+    else if(g.userData.sound=='genderuwo'){g.position.y=1.9+Math.abs(Math.sin(time*9))*0.15;}
+    else if(g.userData.sound=='sundel'){g.position.y=1.8+Math.sin(time*8+g.userData.phase)*0.3;g.rotation.z=Math.sin(time*5)*0.15;}
+    else if(g.userData.sound=='tuyul'){g.position.y=0.7+Math.abs(Math.sin(time*12))*0.3;g.rotation.y+=0.1;}
+    if(dist<0.9){doJumpscare(g.userData.scare);g.position.x-=dx/dist*5;g.position.z-=dz/dist*5;g.userData.sleepUntil=Date.now()+5000;g.userData.chasing=false;showMsg("KABUR! "+g.userData.label+" tidur 5 detik!");}});
+  let el=Math.floor((Date.now()-startTime)/1000);document.getElementById('timer').innerText=String(Math.floor(el/60)).padStart(2,'0')+":"+String(el%60).padStart(2,'0');
+  let area=player.x<-10?"📍 SAYAP KIRI - LV "+currentLevel:player.x>10?"📍 SAYAP KANAN - LV "+currentLevel:player.z>10?"📍 LORONG DEPAN - LV "+currentLevel:player.z>-10?"📍 LAPANGAN - LV "+currentLevel:"📍 LORONG BELAKANG - LV "+currentLevel;document.getElementById('minimap').innerHTML=area;
+  renderer.render(scene,camera);
+}
 </script>
 </body>
 </html>
