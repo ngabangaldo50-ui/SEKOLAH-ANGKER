@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V26 - Cari 5 Buku!</title>
+<title>SEKOLAH ANGKER V27 - Gambar Beneran!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
@@ -44,28 +44,25 @@ canvas{display:block}
 <div id="btnSound">🔊</div>
 <div id="menu">
 <div style="font-size:40px">🏫📚👹👻🧟🧛‍♀️👶</div>
-<h1>SEKOLAH ANGKER V26</h1>
-<p style="margin:10px;color:#ddd;line-height:1.6;font-size:13px"><b>1 LEVEL AJA! CARI 5 BUKU!</b><br>
+<h1>SEKOLAH ANGKER V27</h1>
+<p style="margin:10px;color:#ddd;line-height:1.6;font-size:13px"><b>1 LEVEL! CARI 5 BUKU! GAMBAR BENERAN!</b><br>
 <b>6 Ruangan:</b> Kelas 3-B, Kantin, Perpus, Lab, UKS, Gudang<br>
-<b>5 Hantu langsung:</b> Kuntilanak, Pocong, Genderuwo, Sundel Bolong, Tuyul!<br>
-<b>Buku + Hantu ngumpet ACAK</b> tiap main baru!<br>
-Kumpulin 5 buku, lari ke gerbang, KAMU MENANG!</p>
+<b>5 Hantu Gambar:</b> Kuntilanak, Pocong, Genderuwo, Sundel Bolong, Tuyul!<br>
+<b>Buku + Hantu ngumpet ACAK</b> tiap main baru!</p>
 <p style="font-size:12px;color:#ff9999">Nyalain volume! Kuntilanak ketawa kikikik!</p>
 <button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - CARI BUKU!</button>
-<p style="font-size:11px;opacity:.6;margin-top:8px">V26: 1 Level, 5 Buku, 6 Ruangan, 5 Hantu, Ngumpet Acak</p>
+<p style="font-size:11px;opacity:.6;margin-top:8px">V27: Udah diubah nama gambarnya, tinggal tempel!</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹</div></div>
 <div id="win"><h1 style="color:#2ecc71;font-size:34px">KAMU BERHASIL KABUR! 🎉📚</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI - BUKU PINDAH LAGI!</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// ===== V26 - DASARNYA V15 YANG BISA, 1 LEVEL, 5 BUKU, 6 RUANGAN =====
 let scene,camera,renderer,player={x:0,z:26,y:0,rotY:0,hp:100,stamina:100};
 let books=[],ghosts=[],booksCollected=0,gameStarted=false,flashOn=true,startTime=Date.now();
 let joyX=0,joyY=0,running=false,keysDown={},flashLight,senterKecil,scareCooldown=0;
 let unjua,unjuaLegL,unjuaLegR,unjuaArmL,unjuaArmR,unjuaHead,thirdPerson=true,handGroup;
 let walls=[],soundOn=true,audioCtx=null,lastFootstep=0,lastGhostSound=0;
 function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',3000);}
-// startGame PERSIS V15 - langsung init, gak ada setTimeout, gak ada starting!
 function startGame(){
   document.getElementById('menu').style.display='none';
   gameStarted=true;
@@ -112,7 +109,6 @@ function init(){
   let lamp4=new THREE.PointLight(0xfff2cc,0.6,20);lamp4.position.set(15,3.5,0);scene.add(lamp4);
   flashLight=new THREE.SpotLight(0xffffff,2.8,25,0.6,0.4,0.8);scene.add(flashLight);scene.add(flashLight.target);
   senterKecil=new THREE.PointLight(0xfff2cc,0.8,10);scene.add(senterKecil);
-  // UNJUA - Persis V15
   unjua=new THREE.Group();
   let skinMat=new THREE.MeshLambertMaterial({color:0xE8B88A});
   let shirtMat=new THREE.MeshLambertMaterial({color:0x2a6a2a});
@@ -167,33 +163,23 @@ function init(){
     if(!skipCollision) walls.push({minX:x-w/2-0.3,maxX:x+w/2+0.3,minZ:z-d/2-0.3,maxZ:z+d/2+0.3});
     return m;
   }
-  // Tembok luar
   wall(56,4,0.5,0,2,-28,wallMat);wall(56,4,0.5,0,2,28,wallMat);
   wall(0.5,4,56,-27,2,0,wallMatDark);wall(0.5,4,56,27,2,0,wallMatDark);
-  // ===== 6 RUANGAN - Bikin sekat-sekat, ada pintu (jarak) biar bisa masuk! =====
-  // Ruangan KIRI ATAS - KELAS 3-B (x -27 sampai -9, z -28 sampai -10)
-  wall(18,4,0.5,-18,2,-10,wallMatBrown); // Batas bawah Kelas 3-B, ada pintu di tengah (x -12 sampai -6 gak ada tembok)
-  wall(0.5,4,18,-9,2,-19,wallMatBrown); // Batas kanan Kelas 3-B
-  // Ruangan KANAN ATAS - PERPUSTAKAAN (x 9 sampai 27, z -28 sampai -10)
+  wall(18,4,0.5,-18,2,-10,wallMatBrown);
+  wall(0.5,4,18,-9,2,-19,wallMatBrown);
   wall(18,4,0.5,18,2,-10,wallMatBlue);
   wall(0.5,4,18,9,2,-19,wallMatBlue);
-  // Ruangan KIRI TENGAH - LAB KOMPUTER (x -27 sampai -9, z -10 sampai 10)
   wall(18,4,0.5,-18,2,10,wallMatRed);
-  wall(0.5,4,8,-9,2,-5,wallMatRed); // Sebagian, ada pintu
+  wall(0.5,4,8,-9,2,-5,wallMatRed);
   wall(0.5,4,8,-9,2,7,wallMatRed);
-  // Ruangan KANAN TENGAH - KANTIN (x 9 sampai 27, z -10 sampai 10)
   wall(18,4,0.5,18,2,10,wallMatYellow);
   wall(0.5,4,8,9,2,-5,wallMatYellow);
   wall(0.5,4,8,9,2,7,wallMatYellow);
-  // Ruangan KIRI BAWAH - UKS (x -27 sampai -9, z 10 sampai 28)
-  wall(18,4,0.5,-18,2,10,wallMatBrown); // Udah ada di atas, ini batas atas UKS
+  wall(18,4,0.5,-18,2,10,wallMatBrown);
   wall(0.5,4,18,-9,2,19,wallMatBrown);
-  // Ruangan KANAN BAWAH - GUDANG (x 9 sampai 27, z 10 sampai 28)
   wall(0.5,4,18,9,2,19,wallMatDark);
-  // Loker juga jadi tembok
   function locker(x,z,rotY){let g=new THREE.Group();for(let i=0;i<3;i++){let l=new THREE.Mesh(new THREE.BoxGeometry(0.8,2.2,0.5),new THREE.MeshLambertMaterial({color:0x5a6a5a}));l.position.set(i*0.85,1.1,0);g.add(l);}g.position.set(x,0,z);g.rotation.y=rotY;scene.add(g);walls.push({minX:x-1.5,maxX:x+1.5,minZ:z-0.6,maxZ:z+0.6});}
   locker(-26.5,15,0);locker(26.5,-10,Math.PI);locker(-26.5,-15,0);locker(26.5,15,Math.PI);
-  // Meja-meja di ruangan biar kayak ruangan beneran + jadi tempat ngumpet buku!
   function table(x,z,color){
     let t=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.8,0.8),new THREE.MeshLambertMaterial({color:color||0x8B4513}));t.position.set(x,0.4,z);scene.add(t);
     walls.push({minX:x-0.9,maxX:x+0.9,minZ:z-0.5,maxZ:z+0.5});
@@ -213,8 +199,6 @@ function init(){
   sign(textTexture(['GUDANG'],'#333333','#ffffff'),26.7,2.8,20,-Math.PI/2);
   sign(textTexture(['KELUAR ->'],'#0a3a0a','#ffffff'),0,3.2,27.7,Math.PI,2.2,0.7);
   let gate=new THREE.Mesh(new THREE.BoxGeometry(3,3.5,0.3),new THREE.MeshBasicMaterial({color:0x00aa00}));gate.position.set(0,1.75,27.7);scene.add(gate);
-  // ===== 5 BUKU - NGUMPET ACAK DI BANYAK TITIK! =====
-  // Ada 15 titik ngumpet, tiap main diambil 5 acak! Jadi tiap main beda!
   let allBookSpots=[
     {x:-22,z:-22,room:'KELAS 3-B'},{x:-18,z:-18,room:'KELAS 3-B'},{x:-14,z:-22,room:'KELAS 3-B'},
     {x:22,z:-22,room:'PERPUS'},{x:18,z:-18,room:'PERPUS'},{x:14,z:-22,room:'PERPUS'},
@@ -227,7 +211,6 @@ function init(){
   let bookPos=shuffle(allBookSpots).slice(0,5);
   let bookTex=makeBookTexture();
   bookPos.forEach(p=>{
-    // Buku-nya 3D kotak, ada cover biru + tulisan BUKU
     let b=new THREE.Group();
     let cover=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.8,0.15),new THREE.MeshLambertMaterial({color:0x4169E1}));b.add(cover);
     let pages=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.75,0.12),new THREE.MeshLambertMaterial({color:0xffffff}));pages.position.x=0.05;b.add(pages);
@@ -237,7 +220,6 @@ function init(){
     scene.add(b);books.push(b);
   });
   showMsg("5 Buku ngumpet di: "+bookPos.map(b=>b.room).join(", "));
-  // ===== 5 HANTU LANGSUNG - SEMUA DI 1 LEVEL! NGUMPET ACAK JUGA! =====
   let allHidingSpots=[
     {x:-22,z:-22},{x:-18,z:-18},{x:22,z:-22},{x:18,z:-18},
     {x:-22,z:0},{x:-18,z:4},{x:22,z:0},{x:18,z:4},
@@ -245,11 +227,12 @@ function init(){
     {x:0,z:15},{x:0,z:-15},{x:0,z:0},{x:-5,z:5},{x:5,z:-5},{x:-5,z:-5}
   ];
   let pickedSpots=shuffle(allHidingSpots).slice(0,5);
-  makeGhost('kuntilanak.png','kuntilanak.webp','👻','#ffffff','KUNTILANAK',pickedSpots[0].x,pickedSpots[0].z,2.0,1.8,'👻',pickedSpots[0].x,pickedSpots[0].z,'kuntilanak');
-  makeGhost('pocong.png','pocong.webp','🧟','#eeeeee','POCONG',pickedSpots[1].x,pickedSpots[1].z,2.3,1.6,'🧟',pickedSpots[1].x,pickedSpots[1].z,'pocong');
-  makeGhost('genderuwo.png','genderuwo.webp','👹','#222222','GENDERUWO',pickedSpots[2].x,pickedSpots[2].z,2.8,2.8,'👹',pickedSpots[2].x,pickedSpots[2].z,'genderuwo');
-  makeGhost('sundel.png','sundel.webp','🧛‍♀️','#ffffff','SUNDEL BOLONG',pickedSpots[3].x,pickedSpots[3].z,3.4,1.9,'🧛‍♀️',pickedSpots[3].x,pickedSpots[3].z,'sundel');
-  makeGhost('tuyul.png','tuyul.webp','👶','#E8B88A','TUYUL',pickedSpots[4].x,pickedSpots[4].z,4.2,1.0,'👶',pickedSpots[4].x,pickedSpots[4].z,'tuyul');
+  // ===== V27 - UDAH GUA UBAHIN! Pake nama file lu yang udah ke-upload! =====
+  makeGhost('IMG-20261215-WA4041.jpg','IMG-20261215-WA4041.jpg','👻','#ffffff','KUNTILANAK',pickedSpots[0].x,pickedSpots[0].z,2.0,1.8,'👻',pickedSpots[0].x,pickedSpots[0].z,'kuntilanak');
+  makeGhost('IMG-20261215-WA9503.jpg','IMG-20261215-WA9503.jpg','🧟','#eeeeee','POCONG',pickedSpots[1].x,pickedSpots[1].z,2.3,1.6,'🧟',pickedSpots[1].x,pickedSpots[1].z,'pocong');
+  makeGhost('IMG-20261215-WA6526.jpg','IMG-20261215-WA6526.jpg','👹','#222222','GENDERUWO',pickedSpots[2].x,pickedSpots[2].z,2.8,2.8,'👹',pickedSpots[2].x,pickedSpots[2].z,'genderuwo');
+  makeGhost('IMG-20261215-WA2643.jpg','IMG-20261215-WA2643.jpg','🧛‍♀️','#ffffff','SUNDEL BOLONG',pickedSpots[3].x,pickedSpots[3].z,3.4,1.9,'🧛‍♀️',pickedSpots[3].x,pickedSpots[3].z,'sundel');
+  makeGhost('IMG-20261215-WA8080.jpg','IMG-20261215-WA8080.jpg','👶','#E8B88A','TUYUL',pickedSpots[4].x,pickedSpots[4].z,4.2,1.0,'👶',pickedSpots[4].x,pickedSpots[4].z,'tuyul');
   addEventListener('keydown',e=>{keysDown[e.key.toLowerCase()]=true;if(e.key.toLowerCase()=='f')toggleFlash();});
   addEventListener('keyup',e=>{keysDown[e.key.toLowerCase()]=false;});
   let lastX=null;
@@ -336,9 +319,7 @@ function animate(){
   flashLight.position.set(player.x,1.5,player.z);senterKecil.position.set(player.x,1.5,player.z);
   let unjuaDirX=Math.sin(unjua?unjua.rotation.y:player.rotY),unjuaDirZ=Math.cos(unjua?unjua.rotation.y:player.rotY);
   flashLight.target.position.set(player.x+unjuaDirX*5,0.5,player.z+unjuaDirZ*5);
-  // Buku - muter-muter + melayang, kalau deket diambil!
   books.forEach(b=>{if(b.visible){b.rotation.y+=0.03;b.position.y=1+Math.sin(Date.now()*0.003)*0.15;let d=Math.hypot(b.position.x-player.x,b.position.z-player.z);if(d<1.2){b.visible=false;booksCollected++;document.getElementById('books').innerText=booksCollected;playBookSound();showMsg("Dapat BUKU! "+booksCollected+"/5 📚 di "+b.userData.room+"!");if(booksCollected>=5){showMsg("SEMUA BUKU DAPET! LARI KE GERBANG!");}}}});
-  // Menang kalau udah 5 buku + sampe gerbang!
   if(booksCollected>=5&&player.z>26){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp+" | Kamu nemuin 5 buku + kabur!";gameStarted=false;}
   let time=Date.now()*0.001;
   ghosts.forEach((g,i)=>{
@@ -354,7 +335,6 @@ function animate(){
     else if(g.userData.sound=='tuyul'){g.position.y=0.7+Math.abs(Math.sin(time*12))*0.3;g.rotation.y+=0.1;}
     if(dist<0.9){doJumpscare(g.userData.scare);g.position.x-=dx/dist*5;g.position.z-=dz/dist*5;g.userData.sleepUntil=Date.now()+5000;g.userData.chasing=false;showMsg("KABUR! "+g.userData.label+" tidur 5 detik!");}});
   let el=Math.floor((Date.now()-startTime)/1000);document.getElementById('timer').innerText=String(Math.floor(el/60)).padStart(2,'0')+":"+String(el%60).padStart(2,'0');
-  // Minimap - kasih tau lu lagi di ruangan mana!
   let area="📍 LAPANGAN";
   if(player.x<-9&&player.z<-10) area="📍 KELAS 3-B";
   else if(player.x>9&&player.z<-10) area="📍 PERPUSTAKAAN";
