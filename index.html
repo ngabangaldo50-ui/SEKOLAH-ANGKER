@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V4 - Hantu Ngumpet</title>
+<title>SEKOLAH ANGKER V8 - Ada Tangan!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
@@ -20,17 +20,19 @@ canvas{display:block}
 #btnFlash{position:fixed;bottom:130px;right:22px;width:60px;height:60px;background:#f1c40f;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;border:3px solid #fff;z-index:20}
 #btnLook{position:fixed;bottom:40px;right:110px;width:60px;height:60px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #fff;z-index:20}
 #menu{position:fixed;inset:0;background:linear-gradient(#0a2a0a,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;text-align:center;padding:20px}
-#menu h1{font-size:36px;color:#ff0000;text-shadow:0 0 20px #ff0000}
+#menu h1{font-size:30px;color:#ff0000;text-shadow:0 0 20px #ff0000}
 #playBtn{margin-top:18px;background:#ff0000;color:#fff;border:none;padding:16px 40px;font-size:20px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000}
 #jumpscare{position:fixed;inset:0;display:none;z-index:200;background:#000;align-items:center;justify-content:center}
 #jumpscare div{font-size:90px;text-align:center}
 #msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(255,0,0,.9);padding:10px 16px;border-radius:10px;font-weight:bold;z-index:30;display:none;text-align:center;max-width:90%}
 #win{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:300;text-align:center;padding:20px}
+#minimap{position:fixed;top:55px;right:10px;background:rgba(0,0,0,.7);padding:6px 10px;border-radius:8px;font-size:11px;z-index:10;border:1px solid #444}
 </style>
 </head>
 <body>
 <div id="game"></div>
 <div id="hud"><div>👤 UNJUA | ❤️ <span id="hp">100</span></div><div>🔑 <span id="keys">0</span>/3</div><div>⏰ <span id="timer">00:00</span></div></div>
+<div id="minimap">📍 GERBANG DEPAN</div>
 <div id="staminaWrap"><div id="staminaBg"><div id="stamina"></div></div><div id="staminaLabel">STAMINA LARI</div></div>
 <div id="msg"></div>
 <div id="joy"><div id="knob"></div></div>
@@ -38,24 +40,25 @@ canvas{display:block}
 <div id="btnFlash">🔦</div>
 <div id="btnLook">👀</div>
 <div id="menu">
-<div style="font-size:50px">🏫👹</div>
-<h1>SEKOLAH ANGKER V4</h1>
-<p style="margin:12px;color:#ddd;line-height:1.5"><b>HANTU NGUMPET DI KELAS!</b><br>Lorong aman. Tapi jangan masuk kelas sembarangan...<br>Kuntilanak di Kelas Kiri, Pocong di Kelas Kanan, Genderuwo di Belakang.</p>
+<div style="font-size:50px">🏫✋🔦</div>
+<h1>SEKOLAH ANGKER V8</h1>
+<p style="margin:12px;color:#ddd;line-height:1.5"><b>ADA TANGAN MEGANG SENTER!</b><br>Sekarang lu bisa liat tangan lu megang senter di pojok kanan bawah.<br>Pas lari, tangannya goyang-goyang. Pas senter mati, tangan nurunin senter.</p>
 <p style="font-size:13px;color:#ff9999">HP: Joystick kiri, LARI, 🔦 senter, 👀 noleh<br>Laptop: WASD + Shift + F</p>
-<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN</button>
-<p style="font-size:11px;opacity:.6;margin-top:10px">V4: Hantu ngumpet, kecepatan pelan, gak nyepam</p>
+<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - LIAT TANGAN!</button>
+<p style="font-size:11px;opacity:.6;margin-top:10px">V8: Tangan + senter 3D nempel di kamera, goyang pas jalan</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹<br><span style="font-size:30px;color:red">KETANGKEP!</span></div></div>
-<div id="win"><h1 style="color:#2ecc71;font-size:38px">KAMU BERHASIL KABUR! 🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI</button></div>
+<div id="win"><h1 style="color:#2ecc71;font-size:38px">KAMU BERHASIL KABUR! 🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI - ACAK LAGI!</button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-let scene,camera,renderer,player={x:0,z:8,y:1.6,rotY:0,rotX:0,hp:100,stamina:100};
+let scene,camera,renderer,player={x:0,z:28,y:1.6,rotY:Math.PI,rotX:0,hp:100,stamina:100};
 let keys=[],ghosts=[],keysCollected=0,gameStarted=false,flashOn=true,startTime=Date.now();
 let joyX=0,joyY=0,running=false,keysDown={},flashLight,senterKecil;
 let scareCooldown=0,flickerLights=[];
+let handGroup, handMesh, flashlightMesh, handBaseY=-0.35, handBaseX=0.32;
 function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',3000);}
-function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;init();showMsg("Lorong aman... Hantu ngumpet di kelas. Berani masuk?");}
+function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;init();showMsg("Liat pojok kanan bawah, itu tangan lu megang senter!");}
 
 function textTexture(lines,bg,fg,w=512,h=256){
   let c=document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d');
@@ -70,47 +73,115 @@ function makeGhostTexture(emoji,color,label){
   g.fillStyle='#fff';g.font='bold 28px Arial';g.fillText(label,128,240);g.fillStyle='#ff0000';g.font='bold 18px Arial';g.fillText('NGUMPET...',128,275);
   return new THREE.CanvasTexture(c);
 }
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 function init(){
   scene=new THREE.Scene();
   scene.background=new THREE.Color(0x0a1510);
-  scene.fog=new THREE.Fog(0x0a1510,3,26);
+  scene.fog=new THREE.Fog(0x0a1510,2,13);
   camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,100);
   renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);
   document.getElementById('game').appendChild(renderer.domElement);
 
-  let ambient=new THREE.AmbientLight(0x99aabb,1.1);scene.add(ambient);
-  let greenLight=new THREE.PointLight(0x3a5a3a,0.9,20);greenLight.position.set(0,3,0);scene.add(greenLight);
-  let lampAtas=new THREE.PointLight(0xfff2cc,0.9,22);lampAtas.position.set(0,3.5,-3);scene.add(lampAtas);flickerLights.push(lampAtas);
-  let lamp2=new THREE.PointLight(0xfff2cc,0.7,18);lamp2.position.set(0,3.5,4);scene.add(lamp2);flickerLights.push(lamp2);
+  let ambient=new THREE.AmbientLight(0x99aabb,1.0);scene.add(ambient);
+  let greenLight=new THREE.PointLight(0x3a5a3a,0.8,30);greenLight.position.set(0,3,10);scene.add(greenLight);
+  let lampAtas=new THREE.PointLight(0xfff2cc,0.9,25);lampAtas.position.set(0,3.5,15);scene.add(lampAtas);flickerLights.push(lampAtas);
+  let lamp2=new THREE.PointLight(0xfff2cc,0.7,22);lamp2.position.set(0,3.5,-10);scene.add(lamp2);flickerLights.push(lamp2);
+  let lampKantin=new THREE.PointLight(0xffaa88,0.7,18);lampKantin.position.set(20,3,0);scene.add(lampKantin);
+  let lampLapangan=new THREE.PointLight(0x88aaff,0.7,20);lampLapangan.position.set(0,4,-5);scene.add(lampLapangan);
   flashLight=new THREE.SpotLight(0xffffff,3.2,28,0.65,0.35,0.8);scene.add(flashLight);scene.add(flashLight.target);
   senterKecil=new THREE.PointLight(0xfff2cc,1.4,14);scene.add(senterKecil);
 
+  // ===== TANGAN + SENTER - NEMPEL DI KAMERA =====
+  // Biar tangan keliatan, kita bikin grup yang nempel di kamera
+  handGroup = new THREE.Group();
+  camera.add(handGroup);
+  scene.add(camera); // Kamera harus di-add ke scene biar anaknya ke-render
+
+  // Lengan - warna kulit
+  let skinMat = new THREE.MeshLambertMaterial({color:0xE8B88A});
+  let sleeveMat = new THREE.MeshLambertMaterial({color:0x2a4a2a}); // Lengan baju hijau sekolah
+  // Lengan baju
+  let sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.065,0.32,10), sleeveMat);
+  sleeve.rotation.x = 1.1; sleeve.position.set(0.28,-0.32,-0.35); handGroup.add(sleeve);
+  // Lengan tangan
+  let arm = new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.05,0.28,10), skinMat);
+  arm.rotation.x = 1.2; arm.position.set(0.30,-0.30,-0.55); handGroup.add(arm);
+  // Telapak tangan - kotak bulat
+  handMesh = new THREE.Mesh(new THREE.BoxGeometry(0.11,0.07,0.14), skinMat);
+  handMesh.position.set(0.32,-0.30,-0.68); handMesh.rotation.x = 0.15; handGroup.add(handMesh);
+  // Jari-jari - 4 jari kecil yang megang senter
+  for(let i=0;i<4;i++){
+    let finger = new THREE.Mesh(new THREE.BoxGeometry(0.022,0.022,0.10), skinMat);
+    finger.position.set(0.285 + i*0.025, -0.27, -0.72);
+    finger.rotation.x = 0.3;
+    handGroup.add(finger);
+  }
+  // Jempol
+  let thumb = new THREE.Mesh(new THREE.BoxGeometry(0.025,0.025,0.08), skinMat);
+  thumb.position.set(0.28,-0.28,-0.68); thumb.rotation.y = 0.5; handGroup.add(thumb);
+
+  // SENTER 3D - Yang dipegang tangan
+  flashlightMesh = new THREE.Group();
+  flashlightMesh.position.set(0.32,-0.28,-0.75);
+  flashlightMesh.rotation.x = Math.PI/2 - 0.12;
+  // Badan senter - silinder hitam
+  let bodyFlash = new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.035,0.18,12), new THREE.MeshLambertMaterial({color:0x222222}));
+  flashlightMesh.add(bodyFlash);
+  // Kepala senter - lebih gede, abu-abu
+  let headFlash = new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.038,0.06,12), new THREE.MeshLambertMaterial({color:0x888888}));
+  headFlash.position.y = 0.12; flashlightMesh.add(headFlash);
+  // Kaca senter - kuning terang, nyala kalau senter nyala
+  let glassFlash = new THREE.Mesh(new THREE.CircleGeometry(0.04,12), new THREE.MeshBasicMaterial({color:0xffffcc}));
+  glassFlash.rotation.x = -Math.PI/2; glassFlash.position.y = 0.151; flashlightMesh.add(glassFlash);
+  flashlightMesh.userData.glass = glassFlash;
+  handGroup.add(flashlightMesh);
+
+  // Lampu kecil biar tangan keliatan terang di gelap
+  let handLight = new THREE.PointLight(0xfff2cc,0.6,1.5);
+  handLight.position.set(0.3,-0.2,-0.5);
+  handGroup.add(handLight);
+
   let floorMat=new THREE.MeshLambertMaterial({color:0x6a6a5a});
-  let floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),floorMat);floor.rotation.x=-Math.PI/2;scene.add(floor);
-  for(let i=-20;i<=20;i+=1.5){
-    let line=new THREE.Mesh(new THREE.BoxGeometry(40,0.01,0.06),new THREE.MeshBasicMaterial({color:0x222222}));
+  let floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),floorMat);floor.rotation.x=-Math.PI/2;scene.add(floor);
+  for(let i=-50;i<=50;i+=1.5){
+    let line=new THREE.Mesh(new THREE.BoxGeometry(120,0.01,0.06),new THREE.MeshBasicMaterial({color:0x222222}));
     line.position.set(0,0.01,i);scene.add(line);
-    let line2=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.01,40),new THREE.MeshBasicMaterial({color:0x222222}));
+    let line2=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.01,120),new THREE.MeshBasicMaterial({color:0x222222}));
     line2.position.set(i,0.01,0);scene.add(line2);
   }
-  for(let i=0;i<25;i++){
+  let lapangan=new THREE.Mesh(new THREE.PlaneGeometry(18,18),new THREE.MeshLambertMaterial({color:0x8a8a7a}));
+  lapangan.rotation.x=-Math.PI/2;lapangan.position.set(0,0.02,0);scene.add(lapangan);
+  let garis=new THREE.Mesh(new THREE.BoxGeometry(18,0.02,0.2),new THREE.MeshBasicMaterial({color:0xffffff}));
+  garis.position.set(0,0.03,0);scene.add(garis);
+  let garis2=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.02,18),new THREE.MeshBasicMaterial({color:0xffffff}));
+  garis2.position.set(0,0.03,0);scene.add(garis2);
+  for(let i=0;i<60;i++){
     let p=new THREE.Mesh(new THREE.PlaneGeometry(0.3,0.2),new THREE.MeshBasicMaterial({color:0xccccaa,side:THREE.DoubleSide}));
-    p.rotation.x=-Math.PI/2;p.rotation.z=Math.random()*3;p.position.set((Math.random()-0.5)*18,0.02,(Math.random()-0.5)*14);scene.add(p);
+    p.rotation.x=-Math.PI/2;p.rotation.z=Math.random()*3;p.position.set((Math.random()-0.5)*50,0.02,(Math.random()-0.5)*55);scene.add(p);
   }
-  let ceil=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshLambertMaterial({color:0x2a2a2a}));
+  let ceil=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshLambertMaterial({color:0x2a2a2a}));
   ceil.rotation.x=Math.PI/2;ceil.position.y=4;scene.add(ceil);
-  for(let x=-8;x<=8;x+=3){
-    let beam=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.2,16),new THREE.MeshBasicMaterial({color:0x111111}));
+  for(let x=-25;x<=25;x+=3){
+    let beam=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.2,60),new THREE.MeshBasicMaterial({color:0x111111}));
     beam.position.set(x,3.9,0);scene.add(beam);
   }
   let wallMat=new THREE.MeshLambertMaterial({color:0x4a6a55});
   let wallMatDark=new THREE.MeshLambertMaterial({color:0x33473a});
   let wallMatBrown=new THREE.MeshLambertMaterial({color:0x5a4a35});
+  let wallMatKantin=new THREE.MeshLambertMaterial({color:0x6a5a3a});
   function wall(w,h,d,x,y,z,mat){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||wallMat);m.position.set(x,y,z);scene.add(m);return m;}
-  wall(40,4,0.5,0,2,-8,wallMat); wall(40,4,0.5,0,2,8,wallMat);
-  wall(0.5,4,16,-10,2,0,wallMatDark); wall(0.5,4,16,10,2,0,wallMatDark);
-  for(let i=-1;i<=1;i++){ wall(0.5,4,6,-3.5,2,i*5,wallMatBrown); wall(0.5,4,6,3.5,2,i*5,wallMatBrown); }
+  wall(60,4,0.5,0,2,-30,wallMat); wall(60,4,0.5,0,2,30,wallMat);
+  wall(0.5,4,60,-28,2,0,wallMatDark); wall(0.5,4,60,28,2,0,wallMatDark);
+  wall(22,4,0.5,-17,2,10,wallMatBrown); wall(22,4,0.5,17,2,10,wallMatBrown);
+  wall(22,4,0.5,-17,2,-10,wallMatBrown); wall(22,4,0.5,17,2,-10,wallMatBrown);
+  wall(0.5,4,10,-20,2,20,wallMatBrown); wall(0.5,4,10,-12,2,20,wallMatBrown);
+  wall(0.5,4,10,-20,2,0,wallMatBrown); wall(0.5,4,10,-12,2,0,wallMatBrown);
+  wall(0.5,4,10,-20,2,-20,wallMatBrown); wall(0.5,4,10,-12,2,-20,wallMatBrown);
+  wall(0.5,4,10,12,2,20,wallMatBrown); wall(0.5,4,10,20,2,20,wallMatBrown);
+  wall(0.5,4,10,12,2,0,wallMatBrown); wall(0.5,4,10,20,2,0,wallMatBrown);
+  wall(0.5,4,10,12,2,-20,wallMatBrown); wall(0.5,4,10,20,2,-20,wallMatBrown);
+  wall(8,4,0.5,20,2,5,wallMatKantin); wall(8,4,0.5,20,2,-5,wallMatKantin);
 
   function locker(x,z,rotY){
     let g=new THREE.Group();
@@ -122,31 +193,62 @@ function init(){
     }
     g.position.set(x,0,z);g.rotation.y=rotY;scene.add(g);
   }
-  locker(-9.5,-4,0); locker(-9.5,2,0); locker(9.5,-2,Math.PI); locker(9.5,4,Math.PI);
+  locker(-27.5,20,0); locker(-27.5,5,0); locker(-27.5,-15,0);
+  locker(27.5,15,Math.PI); locker(27.5,-5,Math.PI); locker(27.5,-20,Math.PI);
+  locker(-8,28,Math.PI); locker(8,28,Math.PI);
+  for(let zz of [20,0,-20]){
+    for(let xx of [-16,-8,8,16]){
+      for(let k=0;k<2;k++){
+        let meja=new THREE.Mesh(new THREE.BoxGeometry(1,0.7,0.6),new THREE.MeshLambertMaterial({color:0x6a4a2a}));
+        meja.position.set(xx+(k-0.5)*1.2,0.35,zz);scene.add(meja);
+      }
+    }
+  }
+  for(let i=0;i<4;i++){
+    let mejaK=new THREE.Mesh(new THREE.BoxGeometry(2,0.7,1),new THREE.MeshLambertMaterial({color:0x8a6a3a}));
+    mejaK.position.set(20,0.35,0+(i-1.5)*2);scene.add(mejaK);
+  }
+  let tiang=new THREE.Mesh(new THREE.BoxGeometry(0.2,3,0.2),new THREE.MeshBasicMaterial({color:0xffffff}));
+  tiang.position.set(-8,1.5,0);scene.add(tiang);
+  let ring=new THREE.Mesh(new THREE.BoxGeometry(1,1,0.1),new THREE.MeshBasicMaterial({color:0xff6600}));
+  ring.position.set(-8,2.8,0);scene.add(ring);
 
   function sign(tex,x,y,z,rotY,w=2.2,h=1.1){
     let m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
     m.position.set(x,y,z);m.rotation.y=rotY;scene.add(m);
   }
-  sign(textTexture(['RUANG','KELAS 3-B'],'#e8d44a','#000'),-9.7,2.8,-4,Math.PI/2);
-  sign(textTexture(['JANGAN','MASUK!'],'#ffffff','#cc0000'),-9.7,2.0,-2.5,Math.PI/2,1.8,0.9);
-  sign(textTexture(['KELUAR ->'],'#0a3a0a','#ffffff'),0,3.2,-7.7,0,2.5,0.7);
-  sign(textTexture(['KELAS 3-B'],'#e8d44a','#000'),9.7,2.8,2,-Math.PI/2);
-  sign(textTexture(['AWAS!','HANTU'],'#111111','#ff0000'),9.7,2.0,0,-Math.PI/2,1.8,0.9);
-  for(let x of [-7,7]){ let papan=new THREE.Mesh(new THREE.BoxGeometry(3,1.2,0.1),new THREE.MeshLambertMaterial({color:0x1a4a1a})); papan.position.set(x,2,-7.7); scene.add(papan); }
-  for(let x of [-6,0,6]){
-    let neon=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.08,0.25),new THREE.MeshBasicMaterial({color:0xffffcc}));
-    neon.position.set(x,3.85,0);scene.add(neon);
+  sign(textTexture(['RUANG','KELAS 3-B'],'#e8d44a','#000'),-27.7,2.8,20,Math.PI/2);
+  sign(textTexture(['JANGAN','MASUK!'],'#ffffff','#cc0000'),-27.7,2.0,18,Math.PI/2,1.8,0.9);
+  sign(textTexture(['KELAS 3-A'],'#e8d44a','#000'),27.7,2.8,0,-Math.PI/2);
+  sign(textTexture(['KANTIN'],'#ffaa00','#000'),20,2.8,5,Math.PI,2.2,0.9);
+  sign(textTexture(['KANTIN TUTUP'],'#ffffff','#cc0000'),20,2.0,5,Math.PI,2.2,0.8);
+  sign(textTexture(['PERPUSTAKAAN'],'#ffffff','#0000aa'),-27.7,2.8,-20,Math.PI/2,2.5,0.8);
+  sign(textTexture(['RUANG GURU'],'#e8d44a','#000'),27.7,2.8,-20,-Math.PI/2,2.2,0.8);
+  sign(textTexture(['LAPANGAN'],'#ffffff','#006600'),0,3.2,9,0,2.2,0.7);
+  sign(textTexture(['KELUAR ->'],'#0a3a0a','#ffffff'),0,3.2,29.7,Math.PI,2.5,0.7);
+  sign(textTexture(['AWAS!','HANTU'],'#111111','#ff0000'),27.7,2.0,-10,-Math.PI/2,1.8,0.9);
+  sign(textTexture(['KELAS 1-A'],'#e8d44a','#000'),-16,2.8,10,0,1.8,0.8);
+  sign(textTexture(['KELAS 2-B'],'#e8d44a','#000'),16,2.8,10,0,1.8,0.8);
+  for(let x of [-16,16]){ let papan=new THREE.Mesh(new THREE.BoxGeometry(3,1.2,0.1),new THREE.MeshLambertMaterial({color:0x1a4a1a})); papan.position.set(x,2,-27); scene.add(papan); }
+  for(let x of [-20,0,20]){
+    for(let z of [-20,0,20]){
+      let neon=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.08,0.25),new THREE.MeshBasicMaterial({color:0xffffcc}));
+      neon.position.set(x,3.85,z);scene.add(neon);
+    }
   }
 
-  let keyPos=[{x:-8,z:-6},{x:8,z:6},{x:0,z:-6}];
+  let allKeySpots=[
+    {x:-24,z:20},{x:24,z:20},{x:-24,z:0},{x:24,z:0},{x:-24,z:-20},{x:24,z:-20},
+    {x:-16,z:20},{x:16,z:20},{x:-16,z:0},{x:16,z:0},{x:-16,z:-20},{x:16,z:-20},
+    {x:0,z:15},{x:0,z:-15},{x:20,z:0},{x:-20,z:0},{x:0,z:0}
+  ];
+  let keyPos=shuffle(allKeySpots).slice(0,3);
   keyPos.forEach(p=>{
     let k=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.7,0.2),new THREE.MeshBasicMaterial({color:0xffd700}));
     k.position.set(p.x,1,p.z);scene.add(k);keys.push(k);
   });
-  let gate=new THREE.Mesh(new THREE.BoxGeometry(3,3.5,0.3),new THREE.MeshBasicMaterial({color:0x00aa00}));gate.position.set(0,1.75,7.8);scene.add(gate);
+  let gate=new THREE.Mesh(new THREE.BoxGeometry(3,3.5,0.3),new THREE.MeshBasicMaterial({color:0x00aa00}));gate.position.set(0,1.75,29.7);scene.add(gate);
 
-  // HANTU V4 - NGUMPET DI RUANGAN, KECEPATAN PELAN
   function makeGhost(imgPng,imgWebp,emoji,color,label,x,z,speed,scale,scareEmoji,homeX,homeZ){
     let fallbackTex=makeGhostTexture(emoji,color,label);
     let mat=new THREE.SpriteMaterial({map:fallbackTex,transparent:false});
@@ -159,9 +261,15 @@ function init(){
     });
     return spr;
   }
-  makeGhost('kuntilanak.png','kuntilanak.webp','👻','#ffffff','KUNTILANAK',-7,-5, 2.0,1.8,'👻', -7,-5);
-  makeGhost('pocong.png','pocong.webp','🧟','#eeeeee','POCONG',7,5, 2.3,1.6,'🧟', 7,5);
-  makeGhost('genderuwo.png','genderuwo.webp','👹','#222222','GENDERUWO',0,-6.5, 2.8,2.8,'👹', 0,-6.5);
+  let allHidingSpots=[
+    {x:-24,z:20},{x:24,z:20},{x:-24,z:0},{x:24,z:0},{x:-24,z:-20},{x:24,z:-20},
+    {x:-16,z:20},{x:16,z:20},{x:-16,z:0},{x:16,z:0},{x:-16,z:-20},{x:16,z:-20},
+    {x:20,z:0},{x:-20,z:0},{x:0,z:15},{x:0,z:-15},{x:0,z:0},{x:0,z:-25}
+  ];
+  let pickedSpots=shuffle(allHidingSpots).slice(0,3);
+  makeGhost('kuntilanak.png','kuntilanak.webp','👻','#ffffff','KUNTILANAK',pickedSpots[0].x,pickedSpots[0].z, 2.0,1.8,'👻', pickedSpots[0].x,pickedSpots[0].z);
+  makeGhost('pocong.png','pocong.webp','🧟','#eeeeee','POCONG',pickedSpots[1].x,pickedSpots[1].z, 2.3,1.6,'🧟', pickedSpots[1].x,pickedSpots[1].z);
+  makeGhost('genderuwo.png','genderuwo.webp','👹','#222222','GENDERUWO',pickedSpots[2].x,pickedSpots[2].z, 2.8,2.8,'👹', pickedSpots[2].x,pickedSpots[2].z);
 
   addEventListener('keydown',e=>{keysDown[e.key.toLowerCase()]=true;if(e.key.toLowerCase()=='f')toggleFlash();});
   addEventListener('keyup',e=>{keysDown[e.key.toLowerCase()]=false;});
@@ -169,7 +277,7 @@ function init(){
   renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length==1){let t=e.touches[0];if(lastX!==null)player.rotY-=(t.clientX-lastX)*0.006;lastX=t.clientX;}},{passive:true});
   renderer.domElement.addEventListener('touchend',()=>lastX=null);
   let joy=document.getElementById('joy'),knob=document.getElementById('knob');
-  joy.addEventListener('touchmove',e=>{let t=e.touches[0];let r=joy.getBoundingClientRect();let dx=t.clientX-(r.left+55),dy=t.clientY-(r.top+55);let l=Math.sqrt(dx*dx+dy*dy);if(l>35){dx=dx/l*35;dy=dy/l*35;}knob.style.left=(35+dx)+'px';knob.style.top=(35+dy)+'px';joyX=dx/35;joyY=dy/35;},{passive:true});
+  joy.addEventListener('touchmove',e=>{let t=e.touches[0];let r=joy.getBoundingClientRect();let dx=t.clientX-(r.left+55),dy=t.clientY-(r.top+55);let l=Math.sqrt(dx*dx+dy*dy);if(l>35){dx=dx/l*35;dy=dy/l*35;}knob.style.left=(35+dx)+'px';knob.style.top=(35+dy)+'px';joyX=dx/35;joyY=-dy/35;},{passive:true});
   joy.addEventListener('touchend',()=>{joyX=0;joyY=0;knob.style.left='35px';knob.style.top='35px';});
   let runBtn=document.getElementById('btnRun');
   runBtn.addEventListener('touchstart',()=>running=true,{passive:true});runBtn.addEventListener('touchend',()=>running=false);
@@ -178,10 +286,25 @@ function init(){
   document.getElementById('btnLook').addEventListener('click',()=>{player.rotY+=Math.PI/2;});
   animate();
 }
-function toggleFlash(){flashOn=!flashOn;flashLight.intensity=flashOn?3.2:0;senterKecil.intensity=flashOn?1.4:0.4;document.getElementById('btnFlash').style.opacity=flashOn?1:0.4;showMsg(flashOn?"Senter NYALA 🔦":"Senter MATI!");}
+function toggleFlash(){
+  flashOn=!flashOn;
+  flashLight.intensity=flashOn?3.2:0;
+  senterKecil.intensity=flashOn?1.4:0.4;
+  document.getElementById('btnFlash').style.opacity=flashOn?1:0.4;
+  // Tangan nurunin senter kalau senter mati!
+  if(flashlightMesh){
+    flashlightMesh.userData.glass.material.color.set(flashOn?0xffffcc:0x333333);
+    // Kalau mati, tangan agak nunduk
+    handGroup.position.y = flashOn?0:-0.08;
+    handGroup.rotation.x = flashOn?0:0.15;
+  }
+  showMsg(flashOn?"Senter NYALA 🔦":"Senter MATI! Tangan nurunin senter...");
+}
 function doJumpscare(emoji){
   if(Date.now()-scareCooldown<8000)return;scareCooldown=Date.now();
   let js=document.getElementById('jumpscare');document.getElementById('jsEmoji').innerHTML=emoji+'<br><span style="font-size:30px;color:red">KETANGKEP! -20 HP</span>';js.style.display='flex';
+  // Tangan kaget - senter goyang kenceng pas ketangkep!
+  if(handGroup){ handGroup.rotation.z = 0.4; setTimeout(()=>{if(handGroup) handGroup.rotation.z=0;},500); }
   try{let ac=new (window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator();o.frequency.value=800;o.type='sawtooth';let g=ac.createGain();g.gain.value=0.2;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.5);}catch(e){}
   setTimeout(()=>js.style.display='none',700);
   player.hp-=20;document.getElementById('hp').innerText=Math.max(0,player.hp);
@@ -195,29 +318,42 @@ function animate(){
   let isRunning=running||keysDown['shift'];
   if(isRunning&&(mx||mz)&&player.stamina>0){player.stamina-=0.6;}else{player.stamina=Math.min(100,player.stamina+0.3);}
   document.getElementById('stamina').style.width=player.stamina+'%';document.getElementById('stamina').style.background=player.stamina<30?'#e74c3c':'#2ecc71';
-  let speed=isRunning?0.13:0.07;if(player.stamina<=0)speed=0.05;
+  let speed=isRunning?0.16:0.09;if(player.stamina<=0)speed=0.06;
   let sin=Math.sin(player.rotY),cos=Math.cos(player.rotY);
   let wx=(mx*cos-mz*sin)*speed,wz=(mx*sin+mz*cos)*speed;
+  // ===== TANGAN GOYANG PAS JALAN / LARI =====
+  if(handGroup){
+    if(mx||mz){
+      let goyang = isRunning?0.03:0.015;
+      let cepat = isRunning?18:10;
+      handGroup.position.y = Math.sin(Date.now()*0.001*cepat)*goyang;
+      handGroup.position.x = Math.sin(Date.now()*0.001*cepat*0.5)*goyang*0.5;
+      handGroup.rotation.z = Math.sin(Date.now()*0.001*cepat)*0.03;
+    } else {
+      // Kalau diem, tangan nafas naik-turun pelan
+      handGroup.position.y = Math.sin(Date.now()*0.002)*0.008;
+      handGroup.position.x = 0;
+      handGroup.rotation.z = 0;
+    }
+  }
   if(mx||mz){player.y=1.6+Math.sin(Date.now()*0.02)*0.03*(isRunning?1.8:1);}
-  player.x=Math.max(-9.5,Math.min(9.5,player.x+wx));player.z=Math.max(-7.5,Math.min(7.5,player.z+wz));
+  player.x=Math.max(-27,Math.min(27,player.x+wx));player.z=Math.max(-29,Math.min(29,player.z+wz));
   camera.position.set(player.x,player.y,player.z);camera.rotation.set(player.rotX,player.rotY,0,'YXZ');
   flashLight.position.set(player.x,player.y,player.z);senterKecil.position.set(player.x,player.y,player.z);
   let dir=new THREE.Vector3(0,0,-1).applyEuler(camera.rotation);
   flashLight.target.position.set(player.x+dir.x*5,player.y+dir.y*5,player.z+dir.z*5);
-  keys.forEach(k=>{if(k.visible){k.rotation.y+=0.05;k.position.y=1+Math.sin(Date.now()*0.005)*0.2;let d=Math.hypot(k.position.x-player.x,k.position.z-player.z);if(d<1){k.visible=false;keysCollected++;document.getElementById('keys').innerText=keysCollected;showMsg("Dapat kunci! "+keysCollected+"/3 🔑");if(keysCollected==3)showMsg("Semua kunci dapet! LARI KE GERBANG HIJAU!");}}});
-  if(keysCollected==3&&player.z>6.5){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP sisa: "+player.hp;gameStarted=false;}
+  keys.forEach(k=>{if(k.visible){k.rotation.y+=0.05;k.position.y=1+Math.sin(Date.now()*0.005)*0.2;let d=Math.hypot(k.position.x-player.x,k.position.z-player.z);if(d<1){k.visible=false;keysCollected++;document.getElementById('keys').innerText=keysCollected;showMsg("Dapat kunci! "+keysCollected+"/3 🔑");if(keysCollected==3)showMsg("Semua kunci dapet! LARI BALIK KE GERBANG HIJAU DI DEPAN!");}}});
+  if(keysCollected==3&&player.z>28){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP sisa: "+player.hp;gameStarted=false;}
   let time=Date.now()*0.001;
   ghosts.forEach((g,i)=>{
     let dx=player.x-g.position.x,dz=player.z-g.position.z;let dist=Math.hypot(dx,dz);
     let homeX=g.userData.homeX,homeZ=g.userData.homeZ;
     let distHome=Math.hypot(player.x-homeX,player.z-homeZ);
-    // V4 - Cuma ngejar kalau lu masuk ke ruangan dia
     let active=false;
     if(distHome<3.5) active=true;
     if(distHome>6 && g.userData.chasing){ g.userData.chasing=false; showMsg("Hantunya balik ngumpet lagi..."); }
     if(active) g.userData.chasing=true;
     if(g.userData.sleepUntil && Date.now()<g.userData.sleepUntil) active=false;
-    // Kalau gak ngejar, balik pelan ke sarang, goyang ngumpet
     if(!g.userData.chasing){
       let dxH=homeX-g.position.x,dzH=homeZ-g.position.z;let dH=Math.hypot(dxH,dzH);
       if(dH>0.2){ g.position.x+=dxH/dH*0.02; g.position.z+=dzH/dH*0.02; }
@@ -225,7 +361,6 @@ function animate(){
       return;
     }
     if(!active) return;
-    // Ngejar - kecepatan udah dikurangin, gak makin kenceng pas deket
     let chaseSpeed=g.userData.speed*0.038;
     g.position.x+=dx/dist*chaseSpeed;g.position.z+=dz/dist*chaseSpeed;
     if(i==0){g.position.y=1.7+Math.sin(time*6+g.userData.phase)*0.25;}
@@ -240,6 +375,8 @@ function animate(){
     }
   });
   let el=Math.floor((Date.now()-startTime)/1000);document.getElementById('timer').innerText=String(Math.floor(el/60)).padStart(2,'0')+":"+String(el%60).padStart(2,'0');
+  let area = player.x<-10?"📍 SAYAP KIRI - Kelas 3-B / Perpustakaan":player.x>10?"📍 SAYAP KANAN - Kantin / Ruang Guru":player.z>10?"📍 LORONG DEPAN":player.z>-10?"📍 LAPANGAN TENGAH":"📍 LORONG BELAKANG";
+  document.getElementById('minimap').innerHTML=area;
   renderer.render(scene,camera);
 }
 </script>
