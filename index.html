@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V19 - Tombol Bisa Dipencet!</title>
+<title>SEKOLAH ANGKER V21 - Tanpa Tombol Tes!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
@@ -23,6 +23,7 @@ canvas{display:block}
 #menu{position:fixed;inset:0;background:linear-gradient(#0a2a0a,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;text-align:center;padding:20px}
 #menu h1{font-size:26px;color:#ff0000;text-shadow:0 0 20px #ff0000}
 #playBtn{margin-top:14px;background:#ff0000;color:#fff;border:none;padding:20px 50px;font-size:22px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000}
+#debug{margin-top:10px;background:#222;padding:8px 12px;border-radius:8px;font-size:12px;color:#0f0;max-width:90%;word-break:break-word}
 #jumpscare{position:fixed;inset:0;display:none;z-index:200;background:#000;align-items:center;justify-content:center}
 #jumpscare div{font-size:90px;text-align:center}
 #msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(255,0,0,.9);padding:10px 16px;border-radius:10px;font-weight:bold;z-index:30;display:none;text-align:center;max-width:90%}
@@ -45,22 +46,22 @@ canvas{display:block}
 <div id="btnSound">🔊</div>
 <div id="menu">
 <div style="font-size:40px">🏫👹👻🧟🧛‍♀️👶</div>
-<h1>SEKOLAH ANGKER V19</h1>
-<p style="margin:10px;color:#ddd;line-height:1.5;font-size:13px"><b>5 LEVEL! SUARA HOROR! HANTU BARU! TOMBOL BISA DIPENCET!</b><br>
-<b>Level 1:</b> Kuntilanak doang<br>
-<b>Level 2:</b> + Pocong<br>
-<b>Level 3:</b> + Genderuwo<br>
-<b>Level 4:</b> + <b>Sundel Bolong</b><br>
-<b>Level 5:</b> + <b>Tuyul</b> + Semua ngebut!</p>
-<p style="font-size:12px;color:#ff9999">Nyalain volume! Kuntilanak ketawa kikikik!</p>
+<h1>SEKOLAH ANGKER V21</h1>
+<p style="margin:10px;color:#ddd;line-height:1.5;font-size:13px"><b>5 LEVEL! SUARA! SUNDEL + TUYUL!</b><br>Level 1: Kuntilanak | Level 4: Sundel Bolong | Level 5: Tuyul</p>
 <button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - LEVEL 1!</button>
-<p style="font-size:11px;opacity:.6;margin-top:8px">V19: Tombol balik simple kayak V15, pasti bisa dipencet!</p>
+<div id="debug">STATUS: Siap main...<br>Three.js: <span id="threeStatus">Cek...</span></div>
+<p style="font-size:11px;opacity:.6;margin-top:8px">V21: Tanpa tombol tes, cuma 1 tombol MULAI</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹</div></div>
 <div id="levelUp"><h1 style="color:#f1c40f;font-size:36px">⭐ LEVEL <span id="levelUpNum">2</span>! ⭐</h1><p id="levelUpText" style="margin:12px;line-height:1.5"></p><button onclick="nextLevel()" style="padding:18px 36px;background:#f1c40f;border:none;border-radius:10px;font-weight:900;margin-top:10px;font-size:18px">▶️ LANJUT LEVEL BERIKUTNYA!</button></div>
 <div id="win"><h1 style="color:#2ecc71;font-size:34px">KAMU TAMAT 5 LEVEL! 🏆🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI DARI LEVEL 1</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+window.addEventListener('load', function(){
+  var el = document.getElementById('threeStatus');
+  if(typeof THREE !== 'undefined'){ el.innerText = 'OK ✅'; el.style.color='#0f0'; }
+  else { el.innerText = 'GAGAL! Refresh / pindah Wifi ❌'; el.style.color='#f00'; }
+});
 let scene,camera,renderer,player={x:0,z:26,y:0,rotY:0,hp:100,stamina:100};
 let keys=[],ghosts=[],keysCollected=0,keysTotal=3,gameStarted=false,flashOn=true,startTime=Date.now();
 let joyX=0,joyY=0,running=false,keysDown={},flashLight,senterKecil,scareCooldown=0;
@@ -68,14 +69,33 @@ let unjua,unjuaLegL,unjuaLegR,unjuaArmL,unjuaArmR,unjuaHead,thirdPerson=true,han
 let walls=[],currentLevel=1,soundOn=true,audioCtx=null,lastFootstep=0,lastGhostSound=0,animStarted=false,starting=false;
 function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',3000);}
 function startGame(){
-  // V19 FIX: Cegah double-pencet! Kalau udah mulai, jangan jalanin lagi!
-  if(starting||gameStarted) return;
-  starting=true;
-  getAudio();
-  document.getElementById('menu').style.display='none';
-  gameStarted=true;
-  initLevel(1);
-  setTimeout(()=>{playKuntilanakLaugh();showMsg("LEVEL 1 - Dengerin! Kuntilanak ketawa!");starting=false;},600);
+  var btn = document.getElementById('playBtn');
+  btn.innerText = '⏳ LOADING... TUNGGU!';
+  btn.style.background = '#f39c12';
+  document.getElementById('debug').innerHTML = 'Tombol kepencet! Lagi loading game...';
+  setTimeout(function(){
+    try{
+      if(typeof THREE === 'undefined'){
+        btn.innerText = '❌ GAGAL! REFRESH!';
+        btn.style.background = '#ff0000';
+        document.getElementById('debug').innerHTML = 'GAGAL: Three.js gak ke-load! Coba refresh / pindah Wifi / tutup tab lain!';
+        alert('Three.js gagal ke-load! Coba refresh / pindah ke Wifi!');
+        return;
+      }
+      if(starting||gameStarted) return;
+      starting=true;
+      getAudio();
+      document.getElementById('menu').style.display='none';
+      gameStarted=true;
+      initLevel(1);
+      setTimeout(function(){playKuntilanakLaugh();showMsg("LEVEL 1 - Dengerin! Kuntilanak ketawa!");starting=false;},600);
+    }catch(err){
+      btn.innerText = '❌ ERROR! LIAT DEBUG';
+      document.getElementById('debug').innerHTML = 'ERROR: ' + err.message;
+      alert('ERROR: ' + err.message);
+      starting=false;
+    }
+  },100);
 }
 function getAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audioCtx&&audioCtx.state=='suspended')audioCtx.resume();return audioCtx;}
 function playTone(freq,dur,type='sine',vol=0.15,slideTo=null){
