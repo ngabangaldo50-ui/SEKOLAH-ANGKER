@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V18 - FIX Ngefreeze!</title>
+<title>SEKOLAH ANGKER V19 - Tombol Bisa Dipencet!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none;position:fixed;inset:0}
+body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
 canvas{display:block}
 #hud{position:fixed;top:0;left:0;right:0;padding:10px;display:flex;justify-content:space-between;pointer-events:none;z-index:10}
 #hud div{background:rgba(0,0,0,.7);padding:8px 12px;border-radius:10px;font-weight:bold;font-size:13px;border:1px solid #444}
@@ -20,9 +20,9 @@ canvas{display:block}
 #btnLook{position:fixed;bottom:40px;right:110px;width:60px;height:60px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #fff;z-index:20}
 #btnView{position:fixed;bottom:210px;right:22px;width:60px;height:60px;background:#3498db;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;border:3px solid #fff;z-index:20}
 #btnSound{position:fixed;bottom:290px;right:22px;width:60px;height:60px;background:#9b59b6;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;border:3px solid #fff;z-index:20}
-#menu{position:fixed;inset:0;background:linear-gradient(#0a2a0a,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;text-align:center;padding:20px;touch-action:none;overscroll-behavior:none}
+#menu{position:fixed;inset:0;background:linear-gradient(#0a2a0a,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;text-align:center;padding:20px}
 #menu h1{font-size:26px;color:#ff0000;text-shadow:0 0 20px #ff0000}
-#playBtn{margin-top:14px;background:#ff0000;color:#fff;border:none;padding:20px 50px;font-size:22px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000;touch-action:manipulation;cursor:pointer}
+#playBtn{margin-top:14px;background:#ff0000;color:#fff;border:none;padding:20px 50px;font-size:22px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000}
 #jumpscare{position:fixed;inset:0;display:none;z-index:200;background:#000;align-items:center;justify-content:center}
 #jumpscare div{font-size:90px;text-align:center}
 #msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(255,0,0,.9);padding:10px 16px;border-radius:10px;font-weight:bold;z-index:30;display:none;text-align:center;max-width:90%}
@@ -45,19 +45,19 @@ canvas{display:block}
 <div id="btnSound">🔊</div>
 <div id="menu">
 <div style="font-size:40px">🏫👹👻🧟🧛‍♀️👶</div>
-<h1>SEKOLAH ANGKER V18</h1>
-<p style="margin:10px;color:#ddd;line-height:1.5;font-size:13px"><b>5 LEVEL! SUARA HOROR! HANTU BARU! FIX NGEFREEZE!</b><br>
+<h1>SEKOLAH ANGKER V19</h1>
+<p style="margin:10px;color:#ddd;line-height:1.5;font-size:13px"><b>5 LEVEL! SUARA HOROR! HANTU BARU! TOMBOL BISA DIPENCET!</b><br>
 <b>Level 1:</b> Kuntilanak doang<br>
 <b>Level 2:</b> + Pocong<br>
 <b>Level 3:</b> + Genderuwo<br>
 <b>Level 4:</b> + <b>Sundel Bolong</b><br>
 <b>Level 5:</b> + <b>Tuyul</b> + Semua ngebut!</p>
 <p style="font-size:12px;color:#ff9999">Nyalain volume! Kuntilanak ketawa kikikik!</p>
-<button id="playBtn">▶️ MULAI MAIN - LEVEL 1!</button>
-<p style="font-size:11px;opacity:.6;margin-top:8px">V18: Fix ngefreeze pas naik level + Tombol lebih gede</p>
+<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - LEVEL 1!</button>
+<p style="font-size:11px;opacity:.6;margin-top:8px">V19: Tombol balik simple kayak V15, pasti bisa dipencet!</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹</div></div>
-<div id="levelUp"><h1 style="color:#f1c40f;font-size:36px">⭐ LEVEL <span id="levelUpNum">2</span>! ⭐</h1><p id="levelUpText" style="margin:12px;line-height:1.5"></p><button id="nextBtn" style="padding:18px 36px;background:#f1c40f;border:none;border-radius:10px;font-weight:900;margin-top:10px;font-size:18px">▶️ LANJUT LEVEL BERIKUTNYA!</button></div>
+<div id="levelUp"><h1 style="color:#f1c40f;font-size:36px">⭐ LEVEL <span id="levelUpNum">2</span>! ⭐</h1><p id="levelUpText" style="margin:12px;line-height:1.5"></p><button onclick="nextLevel()" style="padding:18px 36px;background:#f1c40f;border:none;border-radius:10px;font-weight:900;margin-top:10px;font-size:18px">▶️ LANJUT LEVEL BERIKUTNYA!</button></div>
 <div id="win"><h1 style="color:#2ecc71;font-size:34px">KAMU TAMAT 5 LEVEL! 🏆🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI DARI LEVEL 1</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -65,15 +65,17 @@ let scene,camera,renderer,player={x:0,z:26,y:0,rotY:0,hp:100,stamina:100};
 let keys=[],ghosts=[],keysCollected=0,keysTotal=3,gameStarted=false,flashOn=true,startTime=Date.now();
 let joyX=0,joyY=0,running=false,keysDown={},flashLight,senterKecil,scareCooldown=0;
 let unjua,unjuaLegL,unjuaLegR,unjuaArmL,unjuaArmR,unjuaHead,thirdPerson=true,handGroup;
-let walls=[],currentLevel=1,soundOn=true,audioCtx=null,lastFootstep=0,lastGhostSound=0,animStarted=false;
+let walls=[],currentLevel=1,soundOn=true,audioCtx=null,lastFootstep=0,lastGhostSound=0,animStarted=false,starting=false;
 function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',3000);}
 function startGame(){
-  // V18 FIX: Aktifin suara langsung pas pencet MULAI, biar gak ke-block Chrome
+  // V19 FIX: Cegah double-pencet! Kalau udah mulai, jangan jalanin lagi!
+  if(starting||gameStarted) return;
+  starting=true;
   getAudio();
   document.getElementById('menu').style.display='none';
   gameStarted=true;
   initLevel(1);
-  setTimeout(()=>{playKuntilanakLaugh();showMsg("LEVEL 1 - Dengerin! Kuntilanak ketawa!");},500);
+  setTimeout(()=>{playKuntilanakLaugh();showMsg("LEVEL 1 - Dengerin! Kuntilanak ketawa!");starting=false;},600);
 }
 function getAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audioCtx&&audioCtx.state=='suspended')audioCtx.resume();return audioCtx;}
 function playTone(freq,dur,type='sine',vol=0.15,slideTo=null){
@@ -104,7 +106,6 @@ function initLevel(lv){
   currentLevel=lv;let cfg=getLevelConfig(lv);keysTotal=cfg.keys;keysCollected=0;
   document.getElementById('level').innerText=lv;document.getElementById('keys').innerText='0';document.getElementById('keysTotal').innerText=cfg.keys;
   document.getElementById('minimap').innerHTML='📍 LEVEL '+lv+' - '+cfg.label;
-  // V18 FIX UTAMA: Selalu nyalain gameStarted, biar gak ngefreeze pas naik level!
   gameStarted=true;
   if(scene){
     ghosts.forEach(g=>scene.remove(g));ghosts=[];
@@ -141,7 +142,6 @@ function nextLevel(){
   document.getElementById('levelUp').style.display='none';
   getAudio();
   if(currentLevel>=5){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp+" | Kamu tamat 5 level!";gameStarted=false;return;}
-  // V18 FIX: Nyalain lagi gameStarted SEBELUM init level baru
   gameStarted=true;
   initLevel(currentLevel+1);
   playLevelUpSound();
@@ -234,11 +234,6 @@ function init(cfg){
   document.getElementById('btnLook').addEventListener('click',()=>{player.rotY+=Math.PI/2;});
   document.getElementById('btnView').addEventListener('click',()=>{thirdPerson=!thirdPerson;unjua.visible=thirdPerson;handGroup.visible=!thirdPerson;document.getElementById('btnView').innerHTML=thirdPerson?'3RD<br>PERSON':'1ST<br>PERSON';showMsg(thirdPerson?"Mode: Liat Unjua!":"Mode: Tangan doang");});
   document.getElementById('btnSound').addEventListener('click',()=>{soundOn=!soundOn;document.getElementById('btnSound').innerHTML=soundOn?'🔊':'🔇';showMsg(soundOn?"Suara NYALA!":"Suara MATI");if(soundOn)playKuntilanakLaugh();});
-  // V18: Tombol MULAI & LANJUT pake addEventListener biar pasti kepencet di HP
-  document.getElementById('playBtn').addEventListener('click',startGame);
-  document.getElementById('playBtn').addEventListener('touchstart',function(e){e.preventDefault();startGame();},{passive:false});
-  document.getElementById('nextBtn').addEventListener('click',nextLevel);
-  document.getElementById('nextBtn').addEventListener('touchstart',function(e){e.preventDefault();nextLevel();},{passive:false});
 }
 function toggleFlash(){flashOn=!flashOn;flashLight.intensity=flashOn?2.8:0;senterKecil.intensity=flashOn?0.8:0.3;document.getElementById('btnFlash').style.opacity=flashOn?1:0.4;showMsg(flashOn?"Senter NYALA 🔦":"Senter MATI!");}
 function doJumpscare(emoji){if(Date.now()-scareCooldown<8000)return;scareCooldown=Date.now();playJumpscareSound();let js=document.getElementById('jumpscare');document.getElementById('jsEmoji').innerHTML=emoji+'<br><span style="font-size:30px;color:red">KETANGKEP! -20 HP</span>';js.style.display='flex';setTimeout(()=>js.style.display='none',700);player.hp-=20;document.getElementById('hp').innerText=Math.max(0,player.hp);if(player.hp<=0){alert("KAMU KETANGKEP! 😱 Coba lagi dari Level "+currentLevel+"!");location.reload();}}
@@ -260,7 +255,6 @@ function playGhostSound(type){
 }
 function animate(){
   requestAnimationFrame(animate);
-  // V18 FIX: Kalau game belum mulai, jangan render tapi tetap jalanin loop biar gak ngefreeze
   if(!gameStarted) return;
   let mx=0,mz=0;if(keysDown['w'])mz=-1;if(keysDown['s'])mz=1;if(keysDown['a'])mx=-1;if(keysDown['d'])mx=1;mx+=joyX;mz+=joyY;
   let isRunning=running||keysDown['shift'];
@@ -329,13 +323,6 @@ function animate(){
   let area=player.x<-10?"📍 SAYAP KIRI - LV "+currentLevel:player.x>10?"📍 SAYAP KANAN - LV "+currentLevel:player.z>10?"📍 LORONG DEPAN - LV "+currentLevel:player.z>-10?"📍 LAPANGAN - LV "+currentLevel:"📍 LORONG BELAKANG - LV "+currentLevel;document.getElementById('minimap').innerHTML=area;
   renderer.render(scene,camera);
 }
-// V18: Pas halaman ke-load, langsung siapin tombol biar gak perlu nunggu
-window.addEventListener('load',function(){
-  let pb=document.getElementById('playBtn');
-  if(pb){pb.addEventListener('click',startGame);pb.addEventListener('touchstart',function(e){e.preventDefault();startGame();},{passive:false});}
-  let nb=document.getElementById('nextBtn');
-  if(nb){nb.addEventListener('click',nextLevel);}
-});
 </script>
 </body>
 </html>
