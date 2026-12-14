@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V30 - Jumpscare Muka Full Layar!</title>
+<title>SEKOLAH ANGKER V31 - Jumpscare Muka Doang!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
@@ -23,7 +23,7 @@ canvas{display:block}
 #menu{position:fixed;inset:0;background:linear-gradient(#0a2a0a,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;text-align:center;padding:20px}
 #menu h1{font-size:26px;color:#ff0000;text-shadow:0 0 20px #ff0000}
 #playBtn{margin-top:14px;background:#ff0000;color:#fff;border:none;padding:20px 50px;font-size:22px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000}
-#jumpscare{position:fixed;inset:0;display:none;z-index:200;background:#000;align-items:center;justify-content:center}
+#jumpscare{position:fixed;inset:0;display:none;z-index:200;background:#000;align-items:center;justify-content:center;overflow:hidden}
 #jumpscare div{font-size:90px;text-align:center}
 #msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(255,0,0,.9);padding:10px 16px;border-radius:10px;font-weight:bold;z-index:30;display:none;text-align:center;max-width:90%}
 #win{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:300;text-align:center;padding:20px}
@@ -44,14 +44,14 @@ canvas{display:block}
 <div id="btnSound">🔊</div>
 <div id="menu">
 <div style="font-size:40px">🏫📚👹👻🧟🧛‍♀️👶</div>
-<h1>SEKOLAH ANGKER V30</h1>
-<p style="margin:10px;color:#ddd;line-height:1.6;font-size:13px"><b>1 LEVEL! CARI 5 BUKU! JUMPSCARE MUKA FULL LAYAR!</b><br>
+<h1>SEKOLAH ANGKER V31</h1>
+<p style="margin:10px;color:#ddd;line-height:1.6;font-size:13px"><b>1 LEVEL! CARI 5 BUKU! JUMPSCARE CUMAN MUKA DOANG!</b><br>
 <b>6 Ruangan:</b> Kelas 3-B, Kantin, Perpus, Lab, UKS, Gudang<br>
 <b>5 Hantu GEDE:</b> Kuntilanak, Pocong, Genderuwo, Sundel Bolong, Tuyul!<br>
-<b>Kalau ketangkep, MUKA HANTU FULL LAYAR!</b></p>
+<b>Kalau ketangkep, MUKA DOANG FULL LAYAR - NGE-ZOOM!</b></p>
 <p style="font-size:12px;color:#ff9999">Nyalain volume! Kuntilanak ketawa kikikik!</p>
 <button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - CARI BUKU!</button>
-<p style="font-size:11px;opacity:.6;margin-top:8px">V30: Jumpscare muka full layar + hantu gede!</p>
+<p style="font-size:11px;opacity:.6;margin-top:8px">V31: Jumpscare cuman muka doang nge-zoom!</p>
 </div>
 <div id="jumpscare"><img id="jsImg" src="" style="width:100%;height:100%;object-fit:cover;display:none;"><div id="jsEmoji" style="position:absolute;font-size:90px;text-align:center">👹</div></div>
 <div id="win"><h1 style="color:#2ecc71;font-size:34px">KAMU BERHASIL KABUR! 🎉📚</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI - BUKU PINDAH LAGI!</button></div>
@@ -227,7 +227,7 @@ function init(){
     {x:0,z:15},{x:0,z:-15},{x:0,z:0},{x:-5,z:5},{x:5,z:-5},{x:-5,z:-5}
   ];
   let pickedSpots=shuffle(allHidingSpots).slice(0,5);
-  // ===== V30 - UDAH DIUBAH LANGSUNG! Jumpscare Full Layar + Hantu Gede! =====
+  // ===== V31 - UDAH DIUBAH LANGSUNG! Jumpscare cuman muka doang nge-zoom! =====
   makeGhost('529441.png','529441.png','👹','#222222','GENDERUWO',pickedSpots[0].x,pickedSpots[0].z,2.8,5.5,'👹',pickedSpots[0].x,pickedSpots[0].z,'genderuwo');
   makeGhost('529442.png','529442.png','👻','#ffffff','KUNTILANAK',pickedSpots[1].x,pickedSpots[1].z,2.0,4.5,'👻',pickedSpots[1].x,pickedSpots[1].z,'kuntilanak');
   makeGhost('529443-background-removed.png','529443-background-removed.png','🧛‍♀️','#ffffff','SUNDEL BOLONG',pickedSpots[2].x,pickedSpots[2].z,3.4,4.8,'🧛‍♀️',pickedSpots[2].x,pickedSpots[2].z,'sundel');
@@ -251,7 +251,7 @@ function init(){
   animate();
 }
 function toggleFlash(){flashOn=!flashOn;flashLight.intensity=flashOn?2.8:0;senterKecil.intensity=flashOn?0.8:0.3;document.getElementById('btnFlash').style.opacity=flashOn?1:0.4;showMsg(flashOn?"Senter NYALA 🔦":"Senter MATI!");}
-function doJumpscare(emoji,img){if(Date.now()-scareCooldown<8000)return;scareCooldown=Date.now();playJumpscareSound();let js=document.getElementById('jumpscare');let jsImg=document.getElementById('jsImg');if(img){jsImg.src=img;jsImg.style.display='block';document.getElementById('jsEmoji').innerHTML='<span style="font-size:30px;color:red;background:black;padding:10px;border-radius:10px">KETANGKEP! -20 HP</span>';}else{document.getElementById('jsEmoji').innerHTML=emoji+'<br><span style="font-size:30px;color:red">KETANGKEP! -20 HP</span>';}js.style.display='flex';setTimeout(()=>{js.style.display='none';jsImg.style.display='none';},1000);player.hp-=20;document.getElementById('hp').innerText=Math.max(0,player.hp);if(player.hp<=0){alert("KAMU KETANGKEP! 😱");location.reload();}}
+function doJumpscare(emoji,img,label){if(Date.now()-scareCooldown<8000)return;scareCooldown=Date.now();playJumpscareSound();let js=document.getElementById('jumpscare');let jsImg=document.getElementById('jsImg');if(img){jsImg.src=img;jsImg.style.display='block';jsImg.style.transform='scale(2.6)';jsImg.style.objectFit='cover';if(label=='GENDERUWO'){jsImg.style.objectPosition='50% 22%';}else if(label=='KUNTILANAK'){jsImg.style.objectPosition='50% 28%';}else if(label=='SUNDEL BOLONG'){jsImg.style.objectPosition='50% 25%';}else if(label=='POCONG'){jsImg.style.objectPosition='50% 30%';}else if(label=='TUYUL'){jsImg.style.objectPosition='50% 25%';}document.getElementById('jsEmoji').innerHTML='<span style="font-size:30px;color:red;background:black;padding:10px;border-radius:10px">KETANGKEP! -20 HP</span>';}else{document.getElementById('jsEmoji').innerHTML=emoji+'<br><span style="font-size:30px;color:red">KETANGKEP! -20 HP</span>';}js.style.display='flex';setTimeout(()=>{js.style.display='none';jsImg.style.display='none';jsImg.style.transform='scale(1)';},1200);player.hp-=20;document.getElementById('hp').innerText=Math.max(0,player.hp);if(player.hp<=0){alert("KAMU KETANGKEP! 😱");location.reload();}}
 function makeGhost(imgPng,imgWebp,emoji,color,label,x,z,speed,scale,scareEmoji,homeX,homeZ,soundType){
   let mat=new THREE.SpriteMaterial({map:makeGhostTexture(emoji,color,label),transparent:false,fog:false});
   let spr=new THREE.Sprite(mat);spr.position.set(x,1.6,z);spr.scale.set(scale,scale*1.5,1);
@@ -333,7 +333,7 @@ function animate(){
     else if(g.userData.sound=='genderuwo'){g.position.y=1.9+Math.abs(Math.sin(time*9))*0.15;}
     else if(g.userData.sound=='sundel'){g.position.y=1.8+Math.sin(time*8+g.userData.phase)*0.3;g.rotation.z=Math.sin(time*5)*0.15;}
     else if(g.userData.sound=='tuyul'){g.position.y=0.7+Math.abs(Math.sin(time*12))*0.3;g.rotation.y+=0.1;}
-    if(dist<0.9){doJumpscare(g.userData.scare,g.userData.img);g.position.x-=dx/dist*5;g.position.z-=dz/dist*5;g.userData.sleepUntil=Date.now()+5000;g.userData.chasing=false;showMsg("KABUR! "+g.userData.label+" tidur 5 detik!");}});
+    if(dist<0.9){doJumpscare(g.userData.scare,g.userData.img,g.userData.label);g.position.x-=dx/dist*5;g.position.z-=dz/dist*5;g.userData.sleepUntil=Date.now()+5000;g.userData.chasing=false;showMsg("KABUR! "+g.userData.label+" tidur 5 detik!");}});
   let el=Math.floor((Date.now()-startTime)/1000);document.getElementById('timer').innerText=String(Math.floor(el/60)).padStart(2,'0')+":"+String(el%60).padStart(2,'0');
   let area="📍 LAPANGAN";
   if(player.x<-9&&player.z<-10) area="📍 KELAS 3-B";
