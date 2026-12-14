@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V27 - Gambar Beneran!</title>
+<title>SEKOLAH ANGKER V28 - Gambar Baru Serem!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
@@ -44,14 +44,14 @@ canvas{display:block}
 <div id="btnSound">🔊</div>
 <div id="menu">
 <div style="font-size:40px">🏫📚👹👻🧟🧛‍♀️👶</div>
-<h1>SEKOLAH ANGKER V27</h1>
-<p style="margin:10px;color:#ddd;line-height:1.6;font-size:13px"><b>1 LEVEL! CARI 5 BUKU! GAMBAR BENERAN!</b><br>
+<h1>SEKOLAH ANGKER V28</h1>
+<p style="margin:10px;color:#ddd;line-height:1.6;font-size:13px"><b>1 LEVEL! CARI 5 BUKU! GAMBAR BARU SEREM!</b><br>
 <b>6 Ruangan:</b> Kelas 3-B, Kantin, Perpus, Lab, UKS, Gudang<br>
-<b>5 Hantu Gambar:</b> Kuntilanak, Pocong, Genderuwo, Sundel Bolong, Tuyul!<br>
+<b>5 Hantu Gambar Baru:</b> Kuntilanak, Pocong, Genderuwo, Sundel Bolong, Tuyul!<br>
 <b>Buku + Hantu ngumpet ACAK</b> tiap main baru!</p>
 <p style="font-size:12px;color:#ff9999">Nyalain volume! Kuntilanak ketawa kikikik!</p>
 <button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - CARI BUKU!</button>
-<p style="font-size:11px;opacity:.6;margin-top:8px">V27: Udah diubah nama gambarnya, tinggal tempel!</p>
+<p style="font-size:11px;opacity:.6;margin-top:8px">V28: Udah diubah langsung pake file 529441-529445!</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹</div></div>
 <div id="win"><h1 style="color:#2ecc71;font-size:34px">KAMU BERHASIL KABUR! 🎉📚</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI - BUKU PINDAH LAGI!</button></div>
@@ -227,12 +227,12 @@ function init(){
     {x:0,z:15},{x:0,z:-15},{x:0,z:0},{x:-5,z:5},{x:5,z:-5},{x:-5,z:-5}
   ];
   let pickedSpots=shuffle(allHidingSpots).slice(0,5);
-  // ===== V27 - UDAH GUA UBAHIN! Pake nama file lu yang udah ke-upload! =====
-  makeGhost('IMG-20261215-WA4041.jpg','IMG-20261215-WA4041.jpg','👻','#ffffff','KUNTILANAK',pickedSpots[0].x,pickedSpots[0].z,2.0,1.8,'👻',pickedSpots[0].x,pickedSpots[0].z,'kuntilanak');
-  makeGhost('IMG-20261215-WA9503.jpg','IMG-20261215-WA9503.jpg','🧟','#eeeeee','POCONG',pickedSpots[1].x,pickedSpots[1].z,2.3,1.6,'🧟',pickedSpots[1].x,pickedSpots[1].z,'pocong');
-  makeGhost('IMG-20261215-WA6526.jpg','IMG-20261215-WA6526.jpg','👹','#222222','GENDERUWO',pickedSpots[2].x,pickedSpots[2].z,2.8,2.8,'👹',pickedSpots[2].x,pickedSpots[2].z,'genderuwo');
-  makeGhost('IMG-20261215-WA2643.jpg','IMG-20261215-WA2643.jpg','🧛‍♀️','#ffffff','SUNDEL BOLONG',pickedSpots[3].x,pickedSpots[3].z,3.4,1.9,'🧛‍♀️',pickedSpots[3].x,pickedSpots[3].z,'sundel');
-  makeGhost('IMG-20261215-WA8080.jpg','IMG-20261215-WA8080.jpg','👶','#E8B88A','TUYUL',pickedSpots[4].x,pickedSpots[4].z,4.2,1.0,'👶',pickedSpots[4].x,pickedSpots[4].z,'tuyul');
+  // ===== V28 - UDAH DIUBAH LANGSUNG! File baru 529441-529445! =====
+  makeGhost('529441.png','529441.png','👹','#222222','GENDERUWO',pickedSpots[0].x,pickedSpots[0].z,2.8,2.8,'👹',pickedSpots[0].x,pickedSpots[0].z,'genderuwo');
+  makeGhost('529442.png','529442.png','👻','#ffffff','KUNTILANAK',pickedSpots[1].x,pickedSpots[1].z,2.0,1.8,'👻',pickedSpots[1].x,pickedSpots[1].z,'kuntilanak');
+  makeGhost('529443-background-removed.png','529443-background-removed.png','🧛‍♀️','#ffffff','SUNDEL BOLONG',pickedSpots[2].x,pickedSpots[2].z,3.4,1.9,'🧛‍♀️',pickedSpots[2].x,pickedSpots[2].z,'sundel');
+  makeGhost('529444.png','529444.png','🧟','#eeeeee','POCONG',pickedSpots[3].x,pickedSpots[3].z,2.3,1.6,'🧟',pickedSpots[3].x,pickedSpots[3].z,'pocong');
+  makeGhost('529445.png','529445.png','👶','#E8B88A','TUYUL',pickedSpots[4].x,pickedSpots[4].z,4.2,1.0,'👶',pickedSpots[4].x,pickedSpots[4].z,'tuyul');
   addEventListener('keydown',e=>{keysDown[e.key.toLowerCase()]=true;if(e.key.toLowerCase()=='f')toggleFlash();});
   addEventListener('keyup',e=>{keysDown[e.key.toLowerCase()]=false;});
   let lastX=null;
