@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SEKOLAH ANGKER V16 - Tembok Beneran!</title>
+<title>SEKOLAH ANGKER V17 - 5 Level + Suara + Hantu Baru!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;overflow:hidden;font-family:Arial;color:#fff;touch-action:none}
@@ -19,20 +19,22 @@ canvas{display:block}
 #btnFlash{position:fixed;bottom:130px;right:22px;width:60px;height:60px;background:#f1c40f;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;border:3px solid #fff;z-index:20}
 #btnLook{position:fixed;bottom:40px;right:110px;width:60px;height:60px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #fff;z-index:20}
 #btnView{position:fixed;bottom:210px;right:22px;width:60px;height:60px;background:#3498db;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;border:3px solid #fff;z-index:20}
-#menu{position:fixed;inset:0;background:linear-gradient(#0a2a0a,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;text-align:center;padding:20px}
-#menu h1{font-size:28px;color:#ff0000;text-shadow:0 0 20px #ff0000}
-#playBtn{margin-top:18px;background:#ff0000;color:#fff;border:none;padding:16px 40px;font-size:20px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000}
+#btnSound{position:fixed;bottom:290px;right:22px;width:60px;height:60px;background:#9b59b6;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;border:3px solid #fff;z-index:20}
+#menu{position:fixed;inset:0;background:linear-gradient(#0a2a0a,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;text-align:center;padding:20px;overflow-y:auto}
+#menu h1{font-size:26px;color:#ff0000;text-shadow:0 0 20px #ff0000}
+#playBtn{margin-top:14px;background:#ff0000;color:#fff;border:none;padding:16px 40px;font-size:20px;font-weight:900;border-radius:12px;box-shadow:0 0 25px #ff0000}
 #jumpscare{position:fixed;inset:0;display:none;z-index:200;background:#000;align-items:center;justify-content:center}
 #jumpscare div{font-size:90px;text-align:center}
 #msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(255,0,0,.9);padding:10px 16px;border-radius:10px;font-weight:bold;z-index:30;display:none;text-align:center;max-width:90%}
 #win{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:300;text-align:center;padding:20px}
+#levelUp{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:250;text-align:center;padding:20px}
 #minimap{position:fixed;top:55px;right:10px;background:rgba(0,0,0,.7);padding:6px 10px;border-radius:8px;font-size:11px;z-index:10;border:1px solid #444}
 </style>
 </head>
 <body>
 <div id="game"></div>
-<div id="hud"><div>👤 UNJUA | ❤️ <span id="hp">100</span></div><div>🔑 <span id="keys">0</span>/3</div><div>⏰ <span id="timer">00:00</span></div></div>
-<div id="minimap">📍 GERBANG DEPAN</div>
+<div id="hud"><div>👤 UNJUA | ❤️ <span id="hp">100</span></div><div>⭐ LV <span id="level">1</span> | 🔑 <span id="keys">0</span>/<span id="keysTotal">3</span></div><div>⏰ <span id="timer">00:00</span></div></div>
+<div id="minimap">📍 GERBANG DEPAN - LEVEL 1</div>
 <div id="staminaWrap"><div id="staminaBg"><div id="stamina"></div></div></div>
 <div id="msg"></div>
 <div id="joy"><div id="knob"></div></div>
@@ -40,37 +42,116 @@ canvas{display:block}
 <div id="btnFlash">🔦</div>
 <div id="btnLook">👀</div>
 <div id="btnView">3RD<br>PERSON</div>
+<div id="btnSound">🔊</div>
 <div id="menu">
-<div style="font-size:50px">🧱🧑‍🎓🏫</div>
-<h1>SEKOLAH ANGKER V16</h1>
-<p style="margin:12px;color:#ddd;line-height:1.5"><b>TEMBOK BENERAN! GAK TEMBUS LAGI!</b><br>Unjua kejedot tembok, gak bisa tembus. Kamera juga gak masuk tembok lagi, otomatis maju ke depan kalau deket tembok.</p>
-<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - V16!</button>
-<p style="font-size:11px;opacity:.6;margin-top:10px">V16: Ada tabrakan tembok + kamera anti masuk tembok</p>
+<div style="font-size:40px">🏫👹👻🧟🧛‍♀️👶</div>
+<h1>SEKOLAH ANGKER V17</h1>
+<p style="margin:10px;color:#ddd;line-height:1.5;font-size:13px"><b>5 LEVEL! SUARA HOROR! HANTU BARU!</b><br>
+<b>Level 1:</b> Kuntilanak doang, santai<br>
+<b>Level 2:</b> + Pocong, lebih gelap<br>
+<b>Level 3:</b> + Genderuwo, lebih kenceng<br>
+<b>Level 4:</b> + <b>Sundel Bolong</b> (cewek rambut panjang, lari kenceng!)<br>
+<b>Level 5:</b> + <b>Tuyul</b> (bocil botak lari super kenceng!) + Semua hantu ngebut!<br><br>
+<b>SUARA:</b> Nyalain volume HP lu! Kuntilanak ketawa <i>kikikik</i>, Pocong lompat <i>duk duk</i>, langkah kaki <i>tuk tuk</i>!</p>
+<p style="font-size:12px;color:#ff9999">HP: Joystick kiri, LARI, 🔦 senter, 🔊 suara</p>
+<button id="playBtn" onclick="startGame()">▶️ MULAI MAIN - LEVEL 1!</button>
+<p style="font-size:11px;opacity:.6;margin-top:8px">V17: Suara + Sundel Bolong + Tuyul + Level 1-5</p>
 </div>
 <div id="jumpscare"><div id="jsEmoji">👹</div></div>
-<div id="win"><h1 style="color:#2ecc71;font-size:38px">KAMU BERHASIL KABUR! 🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI</button></div>
+<div id="levelUp"><h1 style="color:#f1c40f;font-size:36px">⭐ LEVEL <span id="levelUpNum">2</span>! ⭐</h1><p id="levelUpText" style="margin:12px;line-height:1.5"></p><button onclick="nextLevel()" style="padding:14px 30px;background:#f1c40f;border:none;border-radius:10px;font-weight:900;margin-top:10px">▶️ LANJUT LEVEL BERIKUTNYA!</button></div>
+<div id="win"><h1 style="color:#2ecc71;font-size:34px">KAMU TAMAT 5 LEVEL! 🏆🎉</h1><p id="winText"></p><button onclick="location.reload()" style="padding:14px 30px;background:#2ecc71;border:none;border-radius:10px;font-weight:900;margin-top:15px">MAIN LAGI DARI LEVEL 1</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 let scene,camera,renderer,player={x:0,z:26,y:0,rotY:0,hp:100,stamina:100};
-let keys=[],ghosts=[],keysCollected=0,gameStarted=false,flashOn=true,startTime=Date.now();
+let keys=[],ghosts=[],keysCollected=0,keysTotal=3,gameStarted=false,flashOn=true,startTime=Date.now();
 let joyX=0,joyY=0,running=false,keysDown={},flashLight,senterKecil,scareCooldown=0;
 let unjua,unjuaLegL,unjuaLegR,unjuaArmL,unjuaArmR,unjuaHead,thirdPerson=true,handGroup;
-let walls=[]; // V16 - Daftar tembok buat tabrakan
-function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500);}
-function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;init();showMsg("V16 - Coba nabrak tembok, Unjua kejedot, gak tembus!");}
-// V16 - Cek apakah posisi x,z nabrak tembok
-function isHitWall(x,z){
-  for(let w of walls){
-    if(x>w.minX && x<w.maxX && z>w.minZ && z<w.maxZ) return true;
-  }
-  return false;
+let walls=[],currentLevel=1,soundOn=true,audioCtx=null,lastFootstep=0,lastGhostSound=0;
+function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',3000);}
+function startGame(){document.getElementById('menu').style.display='none';gameStarted=true;initLevel(1);showMsg("LEVEL 1 - Cuma Kuntilanak doang. Nyalain volume, dengerin dia ketawa!");}
+// ===== SUARA HOROR - Pake Web Audio, gak perlu download file! =====
+function getAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audioCtx&&audioCtx.state=='suspended')audioCtx.resume();return audioCtx;}
+function playTone(freq,dur,type='sine',vol=0.15,slideTo=null){
+  if(!soundOn)return;let ac=getAudio();if(!ac)return;let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(freq,ac.currentTime);if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,ac.currentTime+dur);g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ac.currentTime+dur);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur);
 }
+// Suara Kuntilanak ketawa: kikikikik - nada tinggi naik turun cepet
+function playKuntilanakLaugh(){if(!soundOn)return;let ac=getAudio();if(!ac)return;for(let i=0;i<6;i++){setTimeout(()=>{playTone(900+Math.random()*300,0.08,'sine',0.12,1200);playTone(1200,0.06,'sine',0.08,800);},i*110);}}
+// Suara Sundel Bolong: jeritan melengking
+function playSundelScream(){if(!soundOn)return;playTone(600,0.8,'sawtooth',0.12,1400);setTimeout(()=>playTone(1400,0.6,'sawtooth',0.10,500),200);}
+// Suara Pocong: duk duk - nada rendah
+function playPocongJump(){if(!soundOn)return;playTone(80,0.15,'sine',0.25,40);setTimeout(()=>playTone(70,0.15,'sine',0.20,40),200);}
+// Suara Genderuwo: gerem rendah
+function playGenderuwoGrowl(){if(!soundOn)return;playTone(60,0.8,'sawtooth',0.18,40);}
+// Suara Tuyul: ketawa bocil cekikikan
+function playTuyulGiggle(){if(!soundOn)return;for(let i=0;i<4;i++){setTimeout(()=>playTone(700+Math.random()*400,0.07,'square',0.06,900),i*90);}}
+// Suara langkah kaki
+function playFootstep(){if(!soundOn)return;let now=Date.now();if(now-lastFootstep<350)return;lastFootstep=now;playTone(90,0.08,'sine',0.08,60);}
+// Suara dapet kunci
+function playKeySound(){if(!soundOn)return;playTone(800,0.12,'sine',0.15);setTimeout(()=>playTone(1200,0.15,'sine',0.15),100);setTimeout(()=>playTone(1600,0.2,'sine',0.15),200);}
+// Suara naik level
+function playLevelUpSound(){if(!soundOn)return;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.25,'sine',0.15),i*150));}
+// Suara jumpscare
+function playJumpscareSound(){if(!soundOn)return;playTone(200,0.5,'sawtooth',0.25,800);setTimeout(()=>playTone(800,0.3,'sawtooth',0.20,100),100);}
+function isHitWall(x,z){for(let w of walls){if(x>w.minX&&x<w.maxX&&z>w.minZ&&z<w.maxZ)return true;}return false;}
 function textTexture(lines,bg,fg,w=256,h=128){let c=document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,w,h);g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(3,3,w-6,h-6);g.fillStyle=fg;g.textAlign='center';lines.forEach((t,i)=>{g.font='bold '+(i==0?36:26)+'px Arial';g.fillText(t,w/2,50+i*35);});return new THREE.CanvasTexture(c);}
 function faceTexture(){let c=document.createElement('canvas');c.width=128;c.height=128;let g=c.getContext('2d');g.fillStyle='#E8B88A';g.fillRect(0,0,128,128);g.fillStyle='#1a1a1a';g.fillRect(0,0,128,28);g.fillRect(0,0,12,80);g.fillRect(116,0,12,80);g.fillStyle='#fff';g.fillRect(22,55,22,18);g.fillRect(84,55,22,18);g.fillStyle='#000';g.fillRect(28,58,10,12);g.fillRect(90,58,10,12);g.fillStyle='#000';g.fillRect(22,45,22,4);g.fillRect(84,45,22,4);g.fillStyle='#000';g.beginPath();g.arc(64,95,10,0,Math.PI*2);g.fill();return new THREE.CanvasTexture(c);}
 function makeGhostTexture(emoji,color,label){let c=document.createElement('canvas');c.width=128;c.height=160;let g=c.getContext('2d');g.fillStyle=color;g.fillRect(0,0,128,160);g.font='60px Arial';g.textAlign='center';g.fillText(emoji,64,85);g.fillStyle='#fff';g.font='bold 14px Arial';g.fillText(label,64,120);return new THREE.CanvasTexture(c);}
 function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function init(){
-  scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1510);scene.fog=new THREE.Fog(0x0a1510,2,14);
+// Konfig tiap level
+function getLevelConfig(lv){
+  // lv: level, ghosts: hantu yang aktif, keys: jumlah kunci, speedMul: kecepatan hantu, darkness: kegelapan
+  if(lv==1) return {ghosts:['kuntilanak'], keys:3, speedMul:1.0, fog:14, label:'LEVEL 1 - Kuntilanak doang, santai'};
+  if(lv==2) return {ghosts:['kuntilanak','pocong'], keys:3, speedMul:1.15, fog:12, label:'LEVEL 2 - Pocong bangun! Lebih gelap!'};
+  if(lv==3) return {ghosts:['kuntilanak','pocong','genderuwo'], keys:4, speedMul:1.3, fog:10, label:'LEVEL 3 - Genderuwo bangun! Lebih kenceng!'};
+  if(lv==4) return {ghosts:['kuntilanak','pocong','genderuwo','sundel'], keys:4, speedMul:1.45, fog:9, label:'LEVEL 4 - SUNDEL BOLONG DATANG! Rambut panjang, lari kenceng!'};
+  return {ghosts:['kuntilanak','pocong','genderuwo','sundel','tuyul'], keys:5, speedMul:1.6, fog:8, label:'LEVEL 5 FINAL - TUYUL DATANG! Semua hantu ngebut! Tamatkan!'};
+}
+function initLevel(lv){
+  currentLevel=lv;let cfg=getLevelConfig(lv);keysTotal=cfg.keys;keysCollected=0;
+  document.getElementById('level').innerText=lv;document.getElementById('keys').innerText='0';document.getElementById('keysTotal').innerText=cfg.keys;
+  document.getElementById('minimap').innerHTML='📍 LEVEL '+lv+' - '+cfg.label;
+  // Kalau udah pernah init (level 2+), bersihin scene lama
+  if(scene){
+    // Hapus hantu + kunci lama
+    ghosts.forEach(g=>scene.remove(g));ghosts=[];
+    keys.forEach(k=>scene.remove(k));keys=[];
+    // Reset posisi Unjua
+    player.x=0;player.z=26;player.hp=100;player.stamina=100;document.getElementById('hp').innerText='100';
+    if(unjua) unjua.position.set(0,0,26);
+    // Ganti fog jadi lebih gelap tiap level
+    scene.fog=new THREE.Fog(0x0a1510,2,cfg.fog);
+    spawnKeysAndGhosts(cfg);
+    showMsg(cfg.label);
+    return;
+  }
+  init(cfg);
+}
+function spawnKeysAndGhosts(cfg){
+  let allKeySpots=[{x:-22,z:20},{x:22,z:20},{x:-22,z:0},{x:22,z:0},{x:-22,z:-20},{x:22,z:-20},{x:0,z:15},{x:0,z:-15},{x:0,z:0},{x:-15,z:10},{x:15,z:-10}];
+  let keyPos=shuffle(allKeySpots).slice(0,cfg.keys);
+  keyPos.forEach(p=>{let k=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.7,0.2),new THREE.MeshBasicMaterial({color:0xffd700}));k.position.set(p.x,1,p.z);scene.add(k);keys.push(k);});
+  let allHidingSpots=[{x:-22,z:20},{x:22,z:20},{x:-22,z:0},{x:22,z:0},{x:-22,z:-20},{x:22,z:-20},{x:0,z:15},{x:0,z:-15},{x:0,z:0},{x:-15,z:10},{x:15,z:-10}];
+  let pickedSpots=shuffle(allHidingSpots).slice(0,5);
+  let ghostDefs={
+    kuntilanak:{png:'kuntilanak.png',webp:'kuntilanak.webp',emoji:'👻',color:'#ffffff',label:'KUNTILANAK',speed:2.0,scale:1.8,scare:'👻',sound:'kuntilanak'},
+    pocong:{png:'pocong.png',webp:'pocong.webp',emoji:'🧟',color:'#eeeeee',label:'POCONG',speed:2.3,scale:1.6,scare:'🧟',sound:'pocong'},
+    genderuwo:{png:'genderuwo.png',webp:'genderuwo.webp',emoji:'👹',color:'#222222',label:'GENDERUWO',speed:2.8,scale:2.8,scare:'👹',sound:'genderuwo'},
+    sundel:{png:'sundel.png',webp:'sundel.webp',emoji:'🧛‍♀️',color:'#ffffff',label:'SUNDEL BOLONG',speed:3.4,scale:1.9,scare:'🧛‍♀️',sound:'sundel'},
+    tuyul:{png:'tuyul.png',webp:'tuyul.webp',emoji:'👶',color:'#E8B88A',label:'TUYUL',speed:4.2,scale:1.0,scare:'👶',sound:'tuyul'}
+  };
+  cfg.ghosts.forEach((gName,idx)=>{
+    let d=ghostDefs[gName];let spot=pickedSpots[idx];
+    makeGhost(d.png,d.webp,d.emoji,d.color,d.label,spot.x,spot.z,d.speed*cfg.speedMul,d.scale,d.scare,spot.x,spot.z,d.sound);
+  });
+}
+function nextLevel(){
+  document.getElementById('levelUp').style.display='none';
+  if(currentLevel>=5){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp+" | Kamu tamat 5 level!";gameStarted=false;return;}
+  initLevel(currentLevel+1);
+  playLevelUpSound();
+}
+function init(cfg){
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1510);scene.fog=new THREE.Fog(0x0a1510,2,cfg.fog);
   camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,100);
   renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
   renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);
@@ -117,9 +198,7 @@ function init(){
   unjua.add(unjuaHead);
   let nameCanvas=document.createElement('canvas');nameCanvas.width=256;nameCanvas.height=64;let ng=nameCanvas.getContext('2d');ng.fillStyle='rgba(0,0,0,0.7)';ng.fillRect(0,0,256,64);ng.fillStyle='#fff';ng.font='bold 32px Arial';ng.textAlign='center';ng.fillText('UNJUA',128,42);
   let nameTag=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(nameCanvas)}));nameTag.position.set(0,2.10,0);nameTag.scale.set(0.9,0.22,1);unjua.add(nameTag);
-  unjua.position.set(player.x,0,player.z);
-  unjua.rotation.y=Math.PI;
-  scene.add(unjua);
+  unjua.position.set(player.x,0,player.z);unjua.rotation.y=Math.PI;scene.add(unjua);
   handGroup=new THREE.Group();camera.add(handGroup);scene.add(camera);handGroup.visible=false;
   let floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshLambertMaterial({color:0x5a5a4a}));floor.rotation.x=-Math.PI/2;scene.add(floor);
   let lapangan=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.MeshLambertMaterial({color:0x7a7a6a}));lapangan.rotation.x=-Math.PI/2;lapangan.position.set(0,0.02,0);scene.add(lapangan);
@@ -128,47 +207,22 @@ function init(){
   let wallMat=new THREE.MeshLambertMaterial({color:0x4a6a55});
   let wallMatDark=new THREE.MeshLambertMaterial({color:0x33473a});
   let wallMatBrown=new THREE.MeshLambertMaterial({color:0x5a4a35});
-  // V16 - wall() sekarang juga daftarin tembok ke walls[] buat tabrakan!
-  function wall(w,h,d,x,y,z,mat){
-    let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||wallMat);m.position.set(x,y,z);scene.add(m);
-    // Daftarin tembok: kasih tebal 0.6 biar Unjua gak nempel persis
-    walls.push({minX:x-w/2-0.3, maxX:x+w/2+0.3, minZ:z-d/2-0.3, maxZ:z+d/2+0.3});
-    return m;
-  }
+  function wall(w,h,d,x,y,z,mat){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||wallMat);m.position.set(x,y,z);scene.add(m);walls.push({minX:x-w/2-0.3,maxX:x+w/2+0.3,minZ:z-d/2-0.3,maxZ:z+d/2+0.3});return m;}
   wall(56,4,0.5,0,2,-28,wallMat);wall(56,4,0.5,0,2,28,wallMat);
   wall(0.5,4,56,-27,2,0,wallMatDark);wall(0.5,4,56,27,2,0,wallMatDark);
   wall(20,4,0.5,-15,2,10,wallMatBrown);wall(20,4,0.5,15,2,10,wallMatBrown);
   wall(20,4,0.5,-15,2,-10,wallMatBrown);wall(20,4,0.5,15,2,-10,wallMatBrown);
   wall(0.5,4,8,-18,2,20,wallMatBrown);wall(0.5,4,8,18,2,20,wallMatBrown);
   wall(0.5,4,8,-18,2,-20,wallMatBrown);wall(0.5,4,8,18,2,-20,wallMatBrown);
-  // Loker juga jadi tembok, biar gak tembus loker juga!
-  function locker(x,z,rotY){
-    let g=new THREE.Group();for(let i=0;i<3;i++){let l=new THREE.Mesh(new THREE.BoxGeometry(0.8,2.2,0.5),new THREE.MeshLambertMaterial({color:0x5a6a5a}));l.position.set(i*0.85,1.1,0);g.add(l);}g.position.set(x,0,z);g.rotation.y=rotY;scene.add(g);
-    walls.push({minX:x-1.5, maxX:x+1.5, minZ:z-0.6, maxZ:z+0.6});
-  }
+  function locker(x,z,rotY){let g=new THREE.Group();for(let i=0;i<3;i++){let l=new THREE.Mesh(new THREE.BoxGeometry(0.8,2.2,0.5),new THREE.MeshLambertMaterial({color:0x5a6a5a}));l.position.set(i*0.85,1.1,0);g.add(l);}g.position.set(x,0,z);g.rotation.y=rotY;scene.add(g);walls.push({minX:x-1.5,maxX:x+1.5,minZ:z-0.6,maxZ:z+0.6});}
   locker(-26.5,15,0);locker(26.5,-10,Math.PI);locker(-26.5,-15,0);locker(26.5,15,Math.PI);
   function sign(tex,x,y,z,rotY,w=2,h=1){let m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(x,y,z);m.rotation.y=rotY;scene.add(m);}
   sign(textTexture(['KELAS 3-B'],'#e8d44a','#000'),-26.7,2.8,20,Math.PI/2);
   sign(textTexture(['KANTIN'],'#ffaa00','#000'),26.7,2.8,0,-Math.PI/2);
   sign(textTexture(['PERPUSTAKAAN'],'#ffffff','#0000aa'),-26.7,2.8,-20,Math.PI/2,2.2,0.8);
   sign(textTexture(['KELUAR ->'],'#0a3a0a','#ffffff'),0,3.2,27.7,Math.PI,2.2,0.7);
-  let allKeySpots=[{x:-22,z:20},{x:22,z:20},{x:-22,z:0},{x:22,z:0},{x:-22,z:-20},{x:22,z:-20},{x:0,z:15},{x:0,z:-15},{x:0,z:0}];
-  let keyPos=shuffle(allKeySpots).slice(0,3);
-  keyPos.forEach(p=>{let k=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.7,0.2),new THREE.MeshBasicMaterial({color:0xffd700}));k.position.set(p.x,1,p.z);scene.add(k);keys.push(k);});
   let gate=new THREE.Mesh(new THREE.BoxGeometry(3,3.5,0.3),new THREE.MeshBasicMaterial({color:0x00aa00}));gate.position.set(0,1.75,27.7);scene.add(gate);
-  function makeGhost(imgPng,imgWebp,emoji,color,label,x,z,speed,scale,scareEmoji,homeX,homeZ){
-    let mat=new THREE.SpriteMaterial({map:makeGhostTexture(emoji,color,label),transparent:false});
-    let spr=new THREE.Sprite(mat);spr.position.set(x,1.6,z);spr.scale.set(scale,scale*1.4,1);
-    spr.userData={speed:speed,scare:scareEmoji,baseY:1.6,phase:Math.random()*10,homeX:homeX,homeZ:homeZ,chasing:false,sleepUntil:0};
-    scene.add(spr);ghosts.push(spr);
-    let loader=new THREE.TextureLoader();loader.load(imgPng,(t)=>{spr.material.map=t;spr.material.needsUpdate=true;},undefined,()=>{loader.load(imgWebp,(t2)=>{spr.material.map=t2;spr.material.needsUpdate=true;},undefined,()=>{});});
-    return spr;
-  }
-  let allHidingSpots=[{x:-22,z:20},{x:22,z:20},{x:-22,z:0},{x:22,z:0},{x:-22,z:-20},{x:22,z:-20},{x:0,z:15},{x:0,z:-15},{x:0,z:0}];
-  let pickedSpots=shuffle(allHidingSpots).slice(0,3);
-  makeGhost('kuntilanak.png','kuntilanak.webp','👻','#ffffff','KUNTILANAK',pickedSpots[0].x,pickedSpots[0].z,2.0,1.8,'👻',pickedSpots[0].x,pickedSpots[0].z);
-  makeGhost('pocong.png','pocong.webp','🧟','#eeeeee','POCONG',pickedSpots[1].x,pickedSpots[1].z,2.3,1.6,'🧟',pickedSpots[1].x,pickedSpots[1].z);
-  makeGhost('genderuwo.png','genderuwo.webp','👹','#222222','GENDERUWO',pickedSpots[2].x,pickedSpots[2].z,2.8,2.8,'👹',pickedSpots[2].x,pickedSpots[2].z);
+  spawnKeysAndGhosts(cfg);
   addEventListener('keydown',e=>{keysDown[e.key.toLowerCase()]=true;if(e.key.toLowerCase()=='f')toggleFlash();});
   addEventListener('keyup',e=>{keysDown[e.key.toLowerCase()]=false;});
   let lastX=null;
@@ -183,10 +237,27 @@ function init(){
   document.getElementById('btnFlash').addEventListener('click',toggleFlash);
   document.getElementById('btnLook').addEventListener('click',()=>{player.rotY+=Math.PI/2;});
   document.getElementById('btnView').addEventListener('click',()=>{thirdPerson=!thirdPerson;unjua.visible=thirdPerson;handGroup.visible=!thirdPerson;document.getElementById('btnView').innerHTML=thirdPerson?'3RD<br>PERSON':'1ST<br>PERSON';showMsg(thirdPerson?"Mode: Liat Unjua!":"Mode: Tangan doang");});
+  document.getElementById('btnSound').addEventListener('click',()=>{soundOn=!soundOn;document.getElementById('btnSound').innerHTML=soundOn?'🔊':'🔇';showMsg(soundOn?"Suara NYALA! Nyalain volume HP!":"Suara MATI");if(soundOn)playKuntilanakLaugh();});
   animate();
 }
 function toggleFlash(){flashOn=!flashOn;flashLight.intensity=flashOn?2.8:0;senterKecil.intensity=flashOn?0.8:0.3;document.getElementById('btnFlash').style.opacity=flashOn?1:0.4;showMsg(flashOn?"Senter NYALA 🔦":"Senter MATI!");}
-function doJumpscare(emoji){if(Date.now()-scareCooldown<8000)return;scareCooldown=Date.now();let js=document.getElementById('jumpscare');document.getElementById('jsEmoji').innerHTML=emoji+'<br><span style="font-size:30px;color:red">KETANGKEP! -20 HP</span>';js.style.display='flex';setTimeout(()=>js.style.display='none',700);player.hp-=20;document.getElementById('hp').innerText=Math.max(0,player.hp);if(player.hp<=0){alert("KAMU KETANGKEP! 😱");location.reload();}}
+function doJumpscare(emoji){if(Date.now()-scareCooldown<8000)return;scareCooldown=Date.now();playJumpscareSound();let js=document.getElementById('jumpscare');document.getElementById('jsEmoji').innerHTML=emoji+'<br><span style="font-size:30px;color:red">KETANGKEP! -20 HP</span>';js.style.display='flex';setTimeout(()=>js.style.display='none',700);player.hp-=20;document.getElementById('hp').innerText=Math.max(0,player.hp);if(player.hp<=0){alert("KAMU KETANGKEP! 😱 Coba lagi dari Level "+currentLevel+"!");location.reload();}}
+function makeGhost(imgPng,imgWebp,emoji,color,label,x,z,speed,scale,scareEmoji,homeX,homeZ,soundType){
+  let mat=new THREE.SpriteMaterial({map:makeGhostTexture(emoji,color,label),transparent:false});
+  let spr=new THREE.Sprite(mat);spr.position.set(x,1.6,z);spr.scale.set(scale,scale*1.4,1);
+  spr.userData={speed:speed,scare:scareEmoji,baseY:1.6,phase:Math.random()*10,homeX:homeX,homeZ:homeZ,chasing:false,sleepUntil:0,sound:soundType,label:label};
+  scene.add(spr);ghosts.push(spr);
+  let loader=new THREE.TextureLoader();loader.load(imgPng,(t)=>{spr.material.map=t;spr.material.needsUpdate=true;},undefined,()=>{loader.load(imgWebp,(t2)=>{spr.material.map=t2;spr.material.needsUpdate=true;},undefined,()=>{});});
+  return spr;
+}
+function playGhostSound(type){
+  if(Date.now()-lastGhostSound<3000)return;lastGhostSound=Date.now();
+  if(type=='kuntilanak')playKuntilanakLaugh();
+  else if(type=='sundel')playSundelScream();
+  else if(type=='pocong')playPocongJump();
+  else if(type=='genderuwo')playGenderuwoGrowl();
+  else if(type=='tuyul')playTuyulGiggle();
+}
 function animate(){
   requestAnimationFrame(animate);if(!gameStarted)return;
   let mx=0,mz=0;if(keysDown['w'])mz=-1;if(keysDown['s'])mz=1;if(keysDown['a'])mx=-1;if(keysDown['d'])mx=1;mx+=joyX;mz+=joyY;
@@ -200,6 +271,7 @@ function animate(){
   let wx=(fwdX*forwardAmount + rightX*rightAmount)*speed;
   let wz=(fwdZ*forwardAmount + rightZ*rightAmount)*speed;
   let moving=(mx||mz);
+  if(moving) playFootstep();
   if(unjua){
     unjua.position.set(player.x,0,player.z);
     if(moving){
@@ -220,23 +292,15 @@ function animate(){
       unjuaHead.rotation.y=Math.sin(Date.now()*0.001)*0.1;
     }
   }
-  // V16 - TABRAKAN TEMBOK! Cek X dulu, baru Z, biar bisa geser di pinggir tembok
   let nextX=player.x+wx, nextZ=player.z+wz;
   nextX=Math.max(-26,Math.min(26,nextX));nextZ=Math.max(-27,Math.min(27,nextZ));
-  if(!isHitWall(nextX,player.z)) player.x=nextX; else { /* kejedot tembok kiri-kanan, gak bisa maju */ }
-  if(!isHitWall(player.x,nextZ)) player.z=nextZ; else { /* kejedot tembok depan-belakang */ }
-  // V16 - KAMERA ANTI MASUK TEMBOK! Kalau kamera di dalam tembok, deketin kamera ke Unjua
+  if(!isHitWall(nextX,player.z)) player.x=nextX;
+  if(!isHitWall(player.x,nextZ)) player.z=nextZ;
   if(thirdPerson){
     let camFwdX=-Math.sin(player.rotY), camFwdZ=-Math.cos(player.rotY);
     let camDist=3.5;
-    // Coba dari jauh ke deket, cari jarak yang gak nabrak tembok
-    for(let d=3.5; d>=0.8; d-=0.5){
-      let tryX=player.x - camFwdX*d, tryZ=player.z - camFwdZ*d;
-      if(!isHitWall(tryX,tryZ)){camDist=d;break;}
-    }
-    let camX=player.x - camFwdX*camDist;
-    let camZ=player.z - camFwdZ*camDist;
-    let camY=2.4;
+    for(let d=3.5; d>=0.8; d-=0.5){let tryX=player.x - camFwdX*d, tryZ=player.z - camFwdZ*d;if(!isHitWall(tryX,tryZ)){camDist=d;break;}}
+    let camX=player.x - camFwdX*camDist;let camZ=player.z - camFwdZ*camDist;let camY=2.4;
     camera.position.set(camX,camY,camZ);
     camera.lookAt(player.x + camFwdX*4, 1.0, player.z + camFwdZ*4);
   } else {
@@ -245,17 +309,24 @@ function animate(){
   flashLight.position.set(player.x,1.5,player.z);senterKecil.position.set(player.x,1.5,player.z);
   let unjuaDirX=Math.sin(unjua?unjua.rotation.y:player.rotY),unjuaDirZ=Math.cos(unjua?unjua.rotation.y:player.rotY);
   flashLight.target.position.set(player.x+unjuaDirX*5,0.5,player.z+unjuaDirZ*5);
-  keys.forEach(k=>{if(k.visible){k.rotation.y+=0.05;k.position.y=1+Math.sin(Date.now()*0.005)*0.2;let d=Math.hypot(k.position.x-player.x,k.position.z-player.z);if(d<1){k.visible=false;keysCollected++;document.getElementById('keys').innerText=keysCollected;showMsg("Dapat kunci! "+keysCollected+"/3 🔑");if(keysCollected==3)showMsg("Semua kunci dapet! LARI KE GERBANG!");}}});
-  if(keysCollected==3&&player.z>26){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp;gameStarted=false;}
+  keys.forEach(k=>{if(k.visible){k.rotation.y+=0.05;k.position.y=1+Math.sin(Date.now()*0.005)*0.2;let d=Math.hypot(k.position.x-player.x,k.position.z-player.z);if(d<1){k.visible=false;keysCollected++;document.getElementById('keys').innerText=keysCollected;playKeySound();showMsg("Dapat kunci! "+keysCollected+"/"+keysTotal+" 🔑");if(keysCollected>=keysTotal){if(currentLevel>=5){document.getElementById('win').style.display='flex';document.getElementById('winText').innerText="Waktu: "+document.getElementById('timer').innerText+" | HP: "+player.hp;gameStarted=false;}else{document.getElementById('levelUp').style.display='flex';document.getElementById('levelUpNum').innerText=currentLevel+1;document.getElementById('levelUpText').innerText=getLevelConfig(currentLevel+1).label+"<br>Kunci: "+getLevelConfig(currentLevel+1).keys+" | Hantu: "+getLevelConfig(currentLevel+1).ghosts.length;playLevelUpSound();gameStarted=false;}}}});
+  // Menang level kalau udah di gerbang? Di V17, menang level = kumpulin semua kunci, langsung naik level!
   let time=Date.now()*0.001;
   ghosts.forEach((g,i)=>{
-    let dx=player.x-g.position.x,dz=player.z-g.position.z;let dist=Math.hypot(dx,dz);let homeX=g.userData.homeX,homeZ=g.userData.homeZ;let distHome=Math.hypot(player.x-homeX,player.z-homeZ);let active=false;if(distHome<3.5)active=true;if(distHome>6&&g.userData.chasing){g.userData.chasing=false;showMsg("Hantunya balik ngumpet...");}if(active)g.userData.chasing=true;if(g.userData.sleepUntil&&Date.now()<g.userData.sleepUntil)active=false;
-    // Hantu juga gak bisa tembus tembok! Kalau mau ngejar tapi kehalang tembok, dia balik ngumpet
+    let dx=player.x-g.position.x,dz=player.z-g.position.z;let dist=Math.hypot(dx,dz);let homeX=g.userData.homeX,homeZ=g.userData.homeZ;let distHome=Math.hypot(player.x-homeX,player.z-homeZ);let active=false;if(distHome<4.5)active=true;if(distHome>7&&g.userData.chasing){g.userData.chasing=false;}
+    if(active){g.userData.chasing=true;if(dist<8)playGhostSound(g.userData.sound);}
+    if(g.userData.sleepUntil&&Date.now()<g.userData.sleepUntil)active=false;
     if(!g.userData.chasing){let dxH=homeX-g.position.x,dzH=homeZ-g.position.z;let dH=Math.hypot(dxH,dzH);if(dH>0.2){let nx=g.position.x+dxH/dH*0.02, nz=g.position.z+dzH/dH*0.02;if(!isHitWall(nx,nz)){g.position.x=nx;g.position.z=nz;}}g.position.y=g.userData.baseY+Math.sin(time*2+g.userData.phase)*0.1;return;}
     if(!active)return;let chaseSpeed=g.userData.speed*0.038;let nx=g.position.x+dx/dist*chaseSpeed, nz=g.position.z+dz/dist*chaseSpeed;if(!isHitWall(nx,nz)){g.position.x=nx;g.position.z=nz;}
-    if(i==0){g.position.y=1.7+Math.sin(time*6+g.userData.phase)*0.25;}else if(i==1){g.position.y=1.4+Math.abs(Math.sin(time*7))*0.6;}else{g.position.y=1.9+Math.abs(Math.sin(time*9))*0.15;}if(dist<0.9){doJumpscare(g.userData.scare);g.position.x-=dx/dist*5;g.position.z-=dz/dist*5;g.userData.sleepUntil=Date.now()+5000;g.userData.chasing=false;showMsg("KABUR! Hantunya tidur 5 detik!");}});
+    // Animasi tiap hantu beda!
+    if(g.userData.sound=='kuntilanak'){g.position.y=1.7+Math.sin(time*6+g.userData.phase)*0.25;}
+    else if(g.userData.sound=='pocong'){g.position.y=1.4+Math.abs(Math.sin(time*7))*0.6;g.rotation.z=Math.sin(time*7)*0.08;}
+    else if(g.userData.sound=='genderuwo'){g.position.y=1.9+Math.abs(Math.sin(time*9))*0.15;}
+    else if(g.userData.sound=='sundel'){g.position.y=1.8+Math.sin(time*8+g.userData.phase)*0.3;g.rotation.z=Math.sin(time*5)*0.15;} // Sundel goyang rambut panjang
+    else if(g.userData.sound=='tuyul'){g.position.y=0.7+Math.abs(Math.sin(time*12))*0.3;g.rotation.y+=0.1;} // Tuyul kecil, lari muter-muter
+    if(dist<0.9){doJumpscare(g.userData.scare);g.position.x-=dx/dist*5;g.position.z-=dz/dist*5;g.userData.sleepUntil=Date.now()+5000;g.userData.chasing=false;showMsg("KABUR! "+g.userData.label+" tidur 5 detik!");}});
   let el=Math.floor((Date.now()-startTime)/1000);document.getElementById('timer').innerText=String(Math.floor(el/60)).padStart(2,'0')+":"+String(el%60).padStart(2,'0');
-  let area=player.x<-10?"📍 SAYAP KIRI":player.x>10?"📍 SAYAP KANAN":player.z>10?"📍 LORONG DEPAN":player.z>-10?"📍 LAPANGAN":"📍 LORONG BELAKANG";document.getElementById('minimap').innerHTML=area;
+  let area=player.x<-10?"📍 SAYAP KIRI - LV "+currentLevel:player.x>10?"📍 SAYAP KANAN - LV "+currentLevel:player.z>10?"📍 LORONG DEPAN - LV "+currentLevel:player.z>-10?"📍 LAPANGAN - LV "+currentLevel:"📍 LORONG BELAKANG - LV "+currentLevel;document.getElementById('minimap').innerHTML=area;
   renderer.render(scene,camera);
 }
 </script>
